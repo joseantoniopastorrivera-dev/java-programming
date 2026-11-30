@@ -1,0 +1,76 @@
+//Autor: JAPR
+//Fecha: 30/Nov/2026
+//Clase CopiaSeguridad.java (copia incremental)
+
+package copia_seguridad;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+public final class CopiaSeguridad {
+
+    private CopiaSeguridad() { }
+
+    // Clase anidada static con el resultado: así copiar() puede devolver varios datos a la vez
+    public static final class Resumen {
+        public final int copiados;
+        public final int saltados;
+        public final long bytes;
+
+        Resumen(int copiados, int saltados, long bytes) {
+            this.copiados = copiados;
+            this.saltados = saltados;
+            this.bytes = bytes;
+        }
+
+        @Override
+        public String toString() {
+            return "copiados " + copiados + ", saltados " + saltados + ", " + bytes + " bytes";
+        }
+    }
+
+    public static Resumen copiar(Path origen, Path destino) throws IOException {
+        if (!Files.isDirectory(origen)) {
+            throw new IllegalArgumentException("El origen no es una carpeta: " + origen);
+        }
+        Path o = origen.toAbsolutePath().normalize();       // normalize quita los "." y ".."
+        Path d = destino.toAbsolutePath().normalize();
+        if (d.startsWith(o)) {
+            throw new IllegalArgumentException("El destino no puede estar dentro del origen");
+        }
+
+        List<Path> rutas;
+        // Files.walk devuelve un Stream que tiene el directorio abierto: hay que cerrarlo (try-with-resources)
+        try (Stream<Path> recorrido = Files.walk(o)) {
+            rutas = recorrido.collect(Collectors.toList());
+        }
+
+        int copiados = 0;
+        int saltados = 0;
+        long bytes = 0;
+        for (Path p : rutas) {
+            // relativize: la ruta de p vista desde el origen (fotos/2026/a.jpg). resolve la pega al destino
+            Path enDestino = d.resolve(o.relativize(p));
+            if (Files.isDirectory(p)) {
+                Files.createDirectories(enDestino); // Crea también las carpetas intermedias; si ya existe, no falla
+                continue;
+            }
+            boolean copiar = !Files.exists(enDestino)
+                    || Files.getLastModifiedTime(p).compareTo(Files.getLastModifiedTime(enDestino)) > 0;
+            if (copiar) {
+                // COPY_ATTRIBUTES conserva la fecha de modificación: si no, la siguiente copia lo vería siempre "nuevo"
+                Files.copy(p, enDestino, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.COPY_ATTRIBUTES);
+                copiados++;
+                bytes += Files.size(p);
+            } else {
+                saltados++;
+            }
+        }
+        return new Resumen(copiados, saltados, bytes);
+    }
+}
