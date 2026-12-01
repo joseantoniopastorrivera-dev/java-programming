@@ -1,33 +1,36 @@
 //Autor: JAPR
 //Fecha: 30/Nov/2026
-//MatrizEspiral.java (ampliación de arrays)
-//Enunciado: rellenar una matriz de N filas y M columnas con los números 1, 2, 3… siguiendo una
-//espiral en el sentido de las agujas del reloj desde la esquina superior izquierda, y después
-//recorrer cualquier matriz en espiral devolviendo sus valores en un array. Comprobar que recorrer
-//en espiral la matriz rellenada da 1, 2, 3… en orden, para varios tamaños.
-//Ejecutar: javac MatrizEspiral.java && java MatrizEspiral
+//Realiza un programa que rellene una matriz de N filas y M columnas con los números 1, 2, 3… siguiendo
+//una espiral en el sentido de las agujas del reloj desde la esquina superior izquierda, y después recorra
+//cualquier matriz en espiral devolviendo sus valores en un array. Comprueba que recorrer en espiral la
+//matriz rellenada da 1, 2, 3… en orden, para varios tamaños.
 
+//Importamos Arrays para mostrar el array
 import java.util.Arrays;
 
+//Nombre de la clase
 public class MatrizEspiral {
 
-    // Se mantienen cuatro límites que se van cerrando: arriba, abajo, izquierda y derecha
+    // MÉTODO PARA RECORRER EN ESPIRAL
+    // Usamos cuatro límites que se van cerrando: arriba, abajo, izquierda y derecha
     static int[] recorrer(int[][] m) {
+        // Declaramos variables
         int filas = m.length;
         int cols = m[0].length;
         int[] r = new int[filas * cols];
         int k = 0;
-        int arriba = 0, abajo = filas - 1, izq = 0, der = cols - 1; // Varias variables en una línea
+        int arriba = 0, abajo = filas - 1, izq = 0, der = cols - 1; // Declaramos los cuatro límites en una línea
+        // Damos vueltas mientras quede algo por recorrer
         while (arriba <= abajo && izq <= der) {
             for (int c = izq; c <= der; c++) r[k++] = m[arriba][c];   // → fila de arriba
             arriba++;
             for (int f = arriba; f <= abajo; f++) r[k++] = m[f][der]; // ↓ columna derecha
             der--;
-            if (arriba <= abajo) {                                    // Queda alguna fila
+            if (arriba <= abajo) {                                    // Si queda alguna fila
                 for (int c = der; c >= izq; c--) r[k++] = m[abajo][c]; // ← fila de abajo
                 abajo--;
             }
-            if (izq <= der) {                                         // Queda alguna columna
+            if (izq <= der) {                                         // Si queda alguna columna
                 for (int f = abajo; f >= arriba; f--) r[k++] = m[f][izq]; // ↑ columna izquierda
                 izq++;
             }
@@ -35,7 +38,8 @@ public class MatrizEspiral {
         return r;
     }
 
-    // Mismo recorrido, pero escribiendo en vez de leer
+    // MÉTODO PARA RELLENAR EN ESPIRAL
+    // Es el mismo recorrido, pero escribiendo en vez de leer
     static int[][] rellenar(int filas, int cols) {
         int[][] m = new int[filas][cols];
         int n = 1;
@@ -57,6 +61,7 @@ public class MatrizEspiral {
         return m;
     }
 
+    // Método para mostrar la matriz por pantalla
     static void mostrar(int[][] m) {
         for (int[] fila : m) {
             StringBuilder sb = new StringBuilder();
@@ -67,16 +72,20 @@ public class MatrizEspiral {
         }
     }
 
+    // Método main o puerta de entrada
     public static void main(String[] args) {
+
+        // Mostramos dos espirales de ejemplo
         System.out.println("Espiral 4x5:");
         mostrar(rellenar(4, 5));
         System.out.println("\nEspiral 5x5:");
         mostrar(rellenar(5, 5));
 
+        // Recorremos una matriz de ejemplo
         int[][] ejemplo = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
         System.out.println("\nRecorrido en espiral de [[1,2,3],[4,5,6],[7,8,9]]: " + Arrays.toString(recorrer(ejemplo)));
 
-        // Comprobación: rellenar y recorrer deben dar 1..n en orden, también en matrices de 1 fila o 1 columna
+        // Comprobamos que rellenar y recorrer dan 1..n en orden, también en matrices de 1 fila o 1 columna
         int fallos = 0;
         for (int f = 1; f <= 8; f++) {
             for (int c = 1; c <= 8; c++) {
@@ -84,7 +93,7 @@ public class MatrizEspiral {
                 for (int i = 0; i < r.length; i++) {
                     if (r[i] != i + 1) {
                         fallos++;
-                        break;
+                        break; // Salimos porque ya sabemos que este tamaño falla
                     }
                 }
             }
