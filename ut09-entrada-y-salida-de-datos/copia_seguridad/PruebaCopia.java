@@ -1,9 +1,12 @@
 //Autor: JAPR
 //Fecha: 30/Nov/2026
-//Programa PruebaCopia.java
+//Clase PruebaCopia.java
+//Prueba la copia incremental en una carpeta temporal: primera copia, sin cambios, con cambios y errores.
 
+//Carpeta a la que pertenece
 package copia_seguridad;
 
+//Importamos las clases que necesitamos
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -13,14 +16,16 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.stream.Stream;
 
+//Nombre de la clase
 public class PruebaCopia {
 
+    // Método que escribe un fichero creando antes sus carpetas
     private static void escribir(Path f, String texto) throws IOException {
         Files.createDirectories(f.getParent());
         Files.write(f, Collections.singletonList(texto), StandardCharsets.UTF_8);
     }
 
-    // Borra una carpeta con todo su contenido: primero los ficheros y después las carpetas (orden inverso)
+    // Borramos una carpeta con todo su contenido: primero los ficheros y después las carpetas (orden inverso)
     private static void borrarTodo(Path carpeta) throws IOException {
         try (Stream<Path> s = Files.walk(carpeta)) {
             for (Path p : (Iterable<Path>) s.sorted(Comparator.reverseOrder())::iterator) { // Truco para recorrer un Stream con for
@@ -29,29 +34,37 @@ public class PruebaCopia {
         }
     }
 
+    // Método main o puerta de entrada
     public static void main(String[] args) throws IOException {
-        Path base = Files.createTempDirectory("copia"); // Todo dentro de una carpeta temporal
+
+        // Lo hacemos todo dentro de una carpeta temporal
+        Path base = Files.createTempDirectory("copia");
         Path origen = base.resolve("origen");
         Path destino = base.resolve("copia");
 
+        // Creamos los ficheros de origen
         escribir(origen.resolve("apuntes.txt"), "UT09: ficheros");
         escribir(origen.resolve("ut07/mapas.txt"), "HashMap y TreeMap");
         escribir(origen.resolve("ut07/listas/enlazada.txt"), "Nodos y referencias");
 
+        // Hacemos dos copias seguidas
         System.out.println("1ª copia: " + CopiaSeguridad.copiar(origen, destino)); // Copia los 3
         System.out.println("2ª copia sin cambios: " + CopiaSeguridad.copiar(origen, destino)); // Salta los 3
 
+        // Cambiamos un fichero y añadimos otro
         Path mapas = origen.resolve("ut07/mapas.txt");
         escribir(mapas, "HashMap, TreeMap y LinkedHashMap");
-        // Se adelanta la fecha a mano: en un sistema rápido la modificación podría caer en el mismo instante
+        // Adelantamos la fecha a mano: en un sistema rápido la modificación podría caer en el mismo instante
         Files.setLastModifiedTime(mapas, FileTime.fromMillis(System.currentTimeMillis() + 5000));
         escribir(origen.resolve("ut08/swing.txt"), "JFrame y eventos");
         System.out.println("3ª copia tras 1 cambio y 1 nuevo: " + CopiaSeguridad.copiar(origen, destino));
 
+        // Comprobamos que se ha copiado bien
         String copiado = new String(Files.readAllBytes(destino.resolve("ut07/mapas.txt")), StandardCharsets.UTF_8).trim();
         System.out.println("Contenido copiado de mapas.txt: " + copiado);
         System.out.println("¿Existe la carpeta nueva ut08 en la copia? " + Files.isDirectory(destino.resolve("ut08")));
 
+        // Probamos los errores
         try {
             CopiaSeguridad.copiar(origen, origen.resolve("dentro"));
         } catch (IllegalArgumentException e) {
@@ -63,6 +76,7 @@ public class PruebaCopia {
             System.out.println("Error: " + e.getMessage().replace(base.toString(), "<temporal>"));
         }
 
+        // Borramos la carpeta temporal
         borrarTodo(base);
         System.out.println("¿Temporal borrado? " + !Files.exists(base));
     }

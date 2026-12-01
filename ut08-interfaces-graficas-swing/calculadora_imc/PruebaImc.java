@@ -1,21 +1,29 @@
 //Autor: JAPR
 //Fecha: 30/Nov/2026
-//Pruebas de la lógica PruebaImc.java
+//Clase PruebaImc.java
+//Prueba la lógica del IMC sin abrir ventanas: casos normales, límites exactos y errores.
 
+//Carpeta a la que pertenece
 package calculadora_imc;
 
+//Nombre de la clase
 public class PruebaImc {
+
+    // Método main o puerta de entrada
     public static void main(String[] args) {
+
+        // Declaramos el contador y los casos: {kg, cm, categoría esperada}
         int fallos = 0;
-        // {kg, cm, categoría esperada}
         Object[][] casos = {
             {50.0, 180.0, Imc.Categoria.BAJO_PESO},  // 15,4
             {70.0, 175.0, Imc.Categoria.NORMAL},     // 22,9
             {85.0, 175.0, Imc.Categoria.SOBREPESO},  // 27,8
             {110.0, 170.0, Imc.Categoria.OBESIDAD},  // 38,1
         };
+
+        // Probamos cada caso
         for (Object[] c : casos) {
-            double imc = Imc.calcular((Double) c[0], (Double) c[1]); // Cast: el array es de Object
+            double imc = Imc.calcular((Double) c[0], (Double) c[1]); // Hacemos el cast porque el array es de Object
             Imc.Categoria cat = Imc.clasificar(imc);
             boolean ok = cat == c[2]; // Los enum se pueden comparar con ==: solo hay una instancia de cada
             if (!ok) fallos++;
@@ -30,6 +38,7 @@ public class PruebaImc {
             System.out.println("IMC " + limites[i] + " -> " + Imc.clasificar(limites[i]));
         }
 
+        // Probamos datos fuera de rango
         double[][] malos = {{10, 170}, {70, 50}, {400, 170}};
         for (double[] m : malos) {
             try {
@@ -39,6 +48,8 @@ public class PruebaImc {
                 System.out.println("Error: " + e.getMessage());
             }
         }
+
+        // Veredicto final
         System.out.println(fallos == 0 ? "Todas las pruebas OK" : fallos + " pruebas fallidas");
     }
 }

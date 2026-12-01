@@ -1,11 +1,18 @@
 //Autor: JAPR
 //Fecha: 29/Nov/2026
-//Programa PruebaPila.java
+//Clase PruebaPila.java
+//Prueba el validador de paréntesis y la calculadora RPN con casos correctos y con errores.
 
+//Carpeta a la que pertenece
 package pila_expresiones;
 
+//Nombre de la clase
 public class PruebaPila {
+
+    // Método main o puerta de entrada
     public static void main(String[] args) {
+
+        // Probamos el validador de paréntesis
         System.out.println("--- Paréntesis ---");
         String[] textos = {"{[()]}", "([)]", "if (a[0] == b) { x(); }", "((", "())", ""};
         for (String t : textos) {
@@ -14,6 +21,7 @@ public class PruebaPila {
                     pos == -1 ? "equilibrado" : "error en la posición " + pos);
         }
 
+        // Probamos la calculadora RPN
         System.out.println("\n--- Calculadora RPN ---");
         String[] expresiones = {
             "3 4 + 2 *",          // (3 + 4) * 2 = 14

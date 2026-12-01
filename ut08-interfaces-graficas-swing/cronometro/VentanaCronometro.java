@@ -1,9 +1,12 @@
 //Autor: JAPR
 //Fecha: 01/Dic/2026
-//Ventana VentanaCronometro.java
+//Clase VentanaCronometro.java
+//Ventana del cronómetro: pantalla grande, botones de iniciar/pausar, vuelta y reiniciar, y lista de vueltas.
 
+//Carpeta a la que pertenece
 package cronometro;
 
+//Importamos las clases de Swing y AWT que necesitamos
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -17,10 +20,12 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.Timer;
 
+//Nombre de la clase
 public final class VentanaCronometro extends JFrame {
     private static final long serialVersionUID = 1L;
 
-    private final transient Cronometro crono = new Cronometro(System::currentTimeMillis); // Reloj real
+    // Definimos los componentes
+    private final transient Cronometro crono = new Cronometro(System::currentTimeMillis); // Con el reloj real
     private final JLabel pantalla = new JLabel("00:00.00", SwingConstants.CENTER);
     private final JButton botonMarcha = new JButton("Iniciar");
     private final JButton botonVuelta = new JButton("Vuelta");
@@ -29,20 +34,25 @@ public final class VentanaCronometro extends JFrame {
     // javax.swing.Timer (no java.util.Timer): avisa en el hilo de Swing, así puede tocar la ventana sin problemas
     private final Timer refresco = new Timer(30, e -> actualizarPantalla());
 
+    // Constructor
     public VentanaCronometro() {
+        // Configuración de la ventana
         super("Cronómetro");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        pantalla.setFont(new Font(Font.MONOSPACED, Font.BOLD, 40)); // Monoespaciada: los números no "bailan"
+        // 1. Pantalla y lista de vueltas
+        pantalla.setFont(new Font(Font.MONOSPACED, Font.BOLD, 40)); // Monoespaciada: así los números no "bailan"
         add(pantalla, BorderLayout.NORTH);
         add(new JScrollPane(new JList<>(modeloVueltas)), BorderLayout.CENTER);
 
+        // 2. Botones
         JPanel botones = new JPanel(new FlowLayout());
         botones.add(botonMarcha);
         botones.add(botonVuelta);
         botones.add(botonReiniciar);
         add(botones, BorderLayout.SOUTH);
 
+        // 3. Acciones de los botones
         botonMarcha.addActionListener(e -> alternarMarcha());
         botonVuelta.addActionListener(e -> {
             long t = crono.vuelta();
@@ -60,6 +70,7 @@ public final class VentanaCronometro extends JFrame {
         setLocationRelativeTo(null);
     }
 
+    // Método que inicia o pausa según cómo esté
     private void alternarMarcha() {
         if (crono.isEnMarcha()) {
             crono.pausar();
@@ -72,6 +83,7 @@ public final class VentanaCronometro extends JFrame {
         actualizarBotones();
     }
 
+    // Mostramos el tiempo en la pantalla
     private void actualizarPantalla() {
         pantalla.setText(Cronometro.formatear(crono.tiempoMs()));
     }

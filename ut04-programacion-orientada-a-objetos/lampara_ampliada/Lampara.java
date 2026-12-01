@@ -1,11 +1,16 @@
 //Autor: JAPR
 //Fecha: 28/Nov/2026
-//Clase Lampara.java ampliada
+//Clase Lampara.java
+//Lámpara ampliada: se enciende, se apaga, sube y baja la intensidad, tiene modos y acumula su consumo.
 
+//Carpeta a la que pertenece
 package lampara_ampliada;
 
+//Nombre de la clase
 public class Lampara {
-    private static final int MIN = 0;   // Límites de la intensidad como constantes:
+
+    // 1.Atributos
+    private static final int MIN = 0;   // Ponemos los límites de la intensidad como constantes:
     private static final int MAX = 100; // así no hay "números mágicos" por el código
 
     private final String nombre;
@@ -14,6 +19,7 @@ public class Lampara {
     private int intensidad;
     private double consumoWh;            // Energía acumulada en vatios-hora
 
+    // 2.Constructor
     public Lampara(String nombre, double potenciaMaxima) {
         this.nombre = nombre;
         this.potenciaMaxima = potenciaMaxima;
@@ -22,6 +28,8 @@ public class Lampara {
         this.consumoWh = 0;
     }
 
+    // 3.Métodos
+    // Encendemos la lámpara
     public void encender() {
         if (!encendida) {      // Solo si estaba apagada: encender dos veces no cambia nada
             encendida = true;
@@ -29,12 +37,13 @@ public class Lampara {
         }
     }
 
+    // Apagamos la lámpara
     public void apagar() {
         encendida = false;
         intensidad = MIN;
     }
 
-    // Cambia al estado contrario reutilizando los otros dos métodos
+    // Cambiamos al estado contrario reutilizando los otros dos métodos
     public void conmutar() {
         if (encendida) {
             apagar();
@@ -43,35 +52,38 @@ public class Lampara {
         }
     }
 
-    // Math.min evita pasarse de 100. Si estaba apagada, subir la enciende
+    // Subimos la intensidad. Math.min evita pasarse de 100, y si estaba apagada, subir la enciende
     public void subir(int puntos) {
         intensidad = Math.min(MAX, intensidad + puntos);
         encendida = intensidad > MIN;
     }
 
-    // Math.max evita bajar de 0. Si llega a 0, queda apagada
+    // Bajamos la intensidad. Math.max evita bajar de 0, y si llega a 0 se queda apagada
     public void bajar(int puntos) {
         intensidad = Math.max(MIN, intensidad - puntos);
         encendida = intensidad > MIN;
     }
 
-    // El modo trae su intensidad; aplicar un modo enciende la lámpara
+    // El modo trae su intensidad; al aplicar un modo encendemos la lámpara
     public void aplicarModo(ModoLuz modo) {
         intensidad = modo.getIntensidad();
         encendida = true;
     }
 
-    // Suma lo consumido en ese tiempo. 100.0 (double) para no hacer división entera
+    // MÉTODO DEL CONSUMO
+    // Sumamos lo consumido en ese tiempo. Ponemos 100.0 (double) para no hacer división entera
     public void usar(double horas) {
         if (encendida) {
             consumoWh += potenciaMaxima * (intensidad / 100.0) * horas;
         }
     }
 
+    // 4.Getters
     public boolean isEncendida() { return encendida; }
     public int getIntensidad() { return intensidad; }
     public double getConsumoWh() { return consumoWh; }
 
+    // 5.toString
     @Override
     public String toString() {
         // String.format: %-10s rellena el nombre a 10 caracteres alineado a la izquierda

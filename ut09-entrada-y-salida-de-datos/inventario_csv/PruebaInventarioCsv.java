@@ -1,9 +1,12 @@
 //Autor: JAPR
 //Fecha: 28/Nov/2026
-//Programa principal PruebaInventarioCsv.java
+//Clase PruebaInventarioCsv.java
+//Programa principal: guarda el inventario en CSV, le añade líneas erróneas, lo vuelve a cargar y lo compara.
 
+//Carpeta a la que pertenece
 package inventario_csv;
 
+//Importamos las clases que necesitamos
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -13,27 +16,34 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+//Nombre de la clase
 public class PruebaInventarioCsv {
+
+    // Método main o puerta de entrada
     public static void main(String[] args) {
+
+        // Creamos el inventario con algunos productos
         Inventario inv = new Inventario();
         inv.anadir(new Producto("P03", "Teclado", 24.90, 12));
         inv.anadir(new Producto("P01", "Ratón", 9.50, 40));
         inv.anadir(new Producto("P02", "Monitor 24", 129.00, 3));
         inv.anadir(new Producto("P04", "Cable HDMI", 5.25, 2));
 
-        Path csv = null; // Se declara fuera del try para poder borrarlo en el finally
+        Path csv = null; // Lo declaramos fuera del try para poder borrarlo en el finally
         try {
+            // Guardamos en un fichero temporal y mostramos su contenido
             csv = Files.createTempFile("inventario", ".csv"); // Fichero temporal único
             inv.guardar(csv);
             System.out.println("--- Contenido de " + csv.getFileName() + " ---");
-            for (String linea : Files.readAllLines(csv, StandardCharsets.UTF_8)) { // Lee todo de una vez
+            for (String linea : Files.readAllLines(csv, StandardCharsets.UTF_8)) { // Leemos todo de una vez
                 System.out.println(linea);
             }
 
-            // Se añaden dos líneas erróneas al final (APPEND: sin borrar lo anterior)
+            // Añadimos dos líneas erróneas al final (APPEND: sin borrar lo anterior)
             Files.write(csv, Arrays.asList("P05;Altavoz;doce;4", "P06;Webcam;30.00"),
                     StandardCharsets.UTF_8, StandardOpenOption.APPEND);
 
+            // Cargamos el fichero en otro inventario
             System.out.println("\n--- Carga ---");
             List<Producto> antes = new ArrayList<>(inv.getProductos()); // Copia para comparar luego
             Inventario cargado = new Inventario();
@@ -45,6 +55,7 @@ public class PruebaInventarioCsv {
             // equals de List compara elemento a elemento con el equals de Producto
             System.out.println("¿Lo cargado coincide con lo guardado? " + antes.equals(new ArrayList<>(cargado.getProductos())));
 
+            // Mostramos el valor total y el bajo stock
             System.out.printf("%nValor total: %.2f €%n", cargado.valorTotal());
             System.out.println("Con menos de 5 unidades:");
             for (Producto p : cargado.bajoStock(5)) {
@@ -53,9 +64,10 @@ public class PruebaInventarioCsv {
         } catch (IOException e) {
             System.out.println("Error de E/S: " + e.getMessage());
         } finally {
+            // Borramos el temporal pase lo que pase
             if (csv != null) {
                 try {
-                    Files.deleteIfExists(csv); // Limpieza del temporal
+                    Files.deleteIfExists(csv);
                 } catch (IOException e) {
                     System.out.println("No se pudo borrar el temporal: " + e.getMessage());
                 }

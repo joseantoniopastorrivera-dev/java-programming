@@ -1,19 +1,26 @@
 //Autor: JAPR
 //Fecha: 28/Nov/2026
-//Clase Producto.java con conversión a CSV
+//Clase Producto.java
+//Producto del inventario que sabe pasarse a una línea CSV y crearse desde ella.
 
+//Carpeta a la que pertenece
 package inventario_csv;
 
+//Importamos Locale
 import java.util.Locale;
 
+//Nombre de la clase
 public class Producto {
-    public static final String SEPARADOR = ";"; // ; y no , porque en español la coma es el decimal
+
+    // 1.Atributos
+    public static final String SEPARADOR = ";"; // Usamos ; y no , porque en español la coma es el decimal
 
     private final String codigo;
     private final String nombre;
     private final double precio;
     private final int unidades;
 
+    // 2.Constructor
     public Producto(String codigo, String nombre, double precio, int unidades) {
         if (nombre.contains(SEPARADOR)) { // Un ; dentro del nombre rompería las columnas
             throw new IllegalArgumentException("El nombre no puede contener '" + SEPARADOR + "'");
@@ -24,16 +31,20 @@ public class Producto {
         this.unidades = unidades;
     }
 
+    // 3.Getters
     public String getCodigo() { return codigo; }
     public String getNombre() { return nombre; }
     public double getPrecio() { return precio; }
     public int getUnidades() { return unidades; }
 
+    // 4.Métodos
+    // Pasamos el producto a una línea CSV.
     // Locale.ROOT: siempre punto decimal. Con el idioma español saldría "2,50" y parseDouble fallaría al leerlo
     public String aCsv() {
         return String.format(Locale.ROOT, "%s;%s;%.2f;%d", codigo, nombre, precio, unidades);
     }
 
+    // MÉTODO PARA LEER UNA LÍNEA CSV
     // static: crea un Producto a partir de una línea (método "fábrica")
     public static Producto desdeCsv(String linea) throws LineaCsvException {
         String[] campos = linea.split(SEPARADOR, -1); // -1: conserva los campos vacíos del final
@@ -49,7 +60,8 @@ public class Producto {
         }
     }
 
-    // Para comprobar que lo cargado es igual que lo guardado
+    // 5.equals, hashCode y toString
+    // Lo usamos para comprobar que lo cargado es igual que lo guardado
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

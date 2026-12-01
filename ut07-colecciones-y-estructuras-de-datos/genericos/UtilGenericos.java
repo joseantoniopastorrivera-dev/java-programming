@@ -1,16 +1,23 @@
 //Autor: JAPR
 //Fecha: 29/Nov/2026
-//Métodos genéricos UtilGenericos.java
+//Clase UtilGenericos.java
+//Métodos genéricos de utilidad: máximo de una lista, intercambiar, sumar números y mínimo y máximo con Comparator.
 
+//Carpeta a la que pertenece
 package genericos;
 
+//Importamos las clases que necesitamos
 import java.util.Comparator;
 import java.util.List;
 
+//Nombre de la clase
 public final class UtilGenericos {
 
-    private UtilGenericos() { }
+    // 1.Constructor
+    private UtilGenericos() { } // Lo hacemos privado porque solo tiene métodos static
 
+    // 2.Métodos
+    // MÉTODO DEL MÁXIMO
     // <T extends Comparable<T>>: T puede ser cualquier tipo que sepa compararse consigo mismo
     public static <T extends Comparable<T>> T maximo(List<T> lista) {
         if (lista.isEmpty()) {
@@ -25,23 +32,26 @@ public final class UtilGenericos {
         return mayor;
     }
 
-    // <T> delante del tipo de retorno: declara el tipo genérico del método
+    // MÉTODO PARA INTERCAMBIAR
+    // <T> delante del tipo de retorno declara el tipo genérico del método
     public static <T> void intercambiar(T[] v, int i, int j) {
         T aux = v[i];
         v[i] = v[j];
         v[j] = aux;
     }
 
+    // MÉTODO PARA SUMAR
     // ? extends Number: vale List<Integer>, List<Double>… List<Number> sola no admitiría List<Integer>
     public static double sumar(List<? extends Number> numeros) {
         double total = 0;
-        for (Number n : numeros) { // Se puede leer como Number, pero no añadir elementos
+        for (Number n : numeros) { // Podemos leer como Number, pero no añadir elementos
             total += n.doubleValue();
         }
         return total;
     }
 
-    // El orden lo decide el Comparator que se pasa: sirve para tipos que no son Comparable
+    // MÉTODO DEL MÍNIMO Y MÁXIMO
+    // El orden lo decide el Comparator que nos pasan: sirve para tipos que no son Comparable
     public static <T> Par<T, T> minMax(List<T> lista, Comparator<T> cmp) {
         if (lista.isEmpty()) {
             throw new IllegalArgumentException("La lista está vacía");
@@ -52,6 +62,6 @@ public final class UtilGenericos {
             if (cmp.compare(x, min) < 0) min = x;
             if (cmp.compare(x, max) > 0) max = x;
         }
-        return new Par<>(min, max);
+        return new Par<>(min, max); // Devolvemos los dos a la vez en un Par
     }
 }

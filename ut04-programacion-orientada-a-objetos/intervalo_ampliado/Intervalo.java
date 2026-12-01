@@ -1,14 +1,20 @@
 //Autor: JAPR
 //Fecha: 28/Nov/2026
-//Clase Intervalo.java inmutable y comparable
+//Clase Intervalo.java
+//Intervalo inmutable y comparable: valida sus extremos, sabe si se solapa con otro y unirse con él.
 
+//Carpeta a la que pertenece
 package intervalo_ampliado;
 
+//Nombre de la clase
 // Comparable<Intervalo>: los intervalos tienen un "orden natural" y Collections.sort los sabe ordenar
 public final class Intervalo implements Comparable<Intervalo> { // final: nadie puede heredar y romper la inmutabilidad
-    private final double minimo; // final: se asignan una vez en el constructor y no cambian
+
+    // 1.Atributos
+    private final double minimo; // final: los asignamos una vez en el constructor y no cambian
     private final double maximo;
 
+    // 2.Constructor
     public Intervalo(double minimo, double maximo) {
         if (minimo > maximo) { // Mejor fallar al crear que tener un objeto incorrecto
             throw new IllegalArgumentException("El mínimo (" + minimo + ") es mayor que el máximo (" + maximo + ")");
@@ -17,9 +23,12 @@ public final class Intervalo implements Comparable<Intervalo> { // final: nadie 
         this.maximo = maximo;
     }
 
+    // 3.Getters
     public double getMinimo() { return minimo; }
     public double getMaximo() { return maximo; }
 
+    // 4.Métodos
+    // Calculamos la longitud
     public double longitud() {
         return maximo - minimo;
     }
@@ -29,12 +38,13 @@ public final class Intervalo implements Comparable<Intervalo> { // final: nadie 
         return this.minimo <= otro.maximo && otro.minimo <= this.maximo;
     }
 
-    // Unión: del menor mínimo al mayor máximo. Si no se tocan, la unión no es un intervalo
+    // MÉTODO DE LA UNIÓN
+    // Va del menor mínimo al mayor máximo. Si no se tocan, la unión no es un intervalo
     public Intervalo union(Intervalo otro) {
         if (!seSolapa(otro)) {
             throw new IllegalArgumentException(this + " y " + otro + " no se solapan");
         }
-        return new Intervalo(Math.min(minimo, otro.minimo), Math.max(maximo, otro.maximo)); // Objeto nuevo
+        return new Intervalo(Math.min(minimo, otro.minimo), Math.max(maximo, otro.maximo)); // Devolvemos un objeto nuevo
     }
 
     // Desplazar devuelve uno nuevo: el original no cambia (inmutabilidad)
@@ -42,14 +52,15 @@ public final class Intervalo implements Comparable<Intervalo> { // final: nadie 
         return new Intervalo(minimo + cantidad, maximo + cantidad);
     }
 
-    // compareTo: negativo si this va antes, 0 si empatan, positivo si va después
+    // 5.compareTo, equals, hashCode y toString
+    // compareTo devuelve negativo si this va antes, 0 si empatan y positivo si va después
     @Override
     public int compareTo(Intervalo otro) {
-        int porMinimo = Double.compare(this.minimo, otro.minimo); // Double.compare evita restar doubles
+        int porMinimo = Double.compare(this.minimo, otro.minimo); // Usamos Double.compare para no restar doubles
         if (porMinimo != 0) {
             return porMinimo;
         }
-        return Double.compare(this.maximo, otro.maximo); // Desempate por el máximo
+        return Double.compare(this.maximo, otro.maximo); // Si empatan, desempatamos por el máximo
     }
 
     @Override
@@ -63,7 +74,7 @@ public final class Intervalo implements Comparable<Intervalo> { // final: nadie 
 
     @Override
     public int hashCode() {
-        // Combina los dos campos. 31 es un primo: reparte mejor los valores
+        // Combinamos los dos campos. Usamos 31 porque es primo y reparte mejor los valores
         return 31 * Double.hashCode(minimo) + Double.hashCode(maximo);
     }
 

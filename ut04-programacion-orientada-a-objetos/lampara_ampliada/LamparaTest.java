@@ -1,14 +1,21 @@
 //Autor: JAPR
 //Fecha: 28/Nov/2026
-//Clase LamparaTest.java ampliada
+//Clase LamparaTest.java
+//Prueba la lámpara ampliada (intensidad, modos y consumo) y una habitación con varias lámparas.
 
+//Carpeta a la que pertenece
 package lampara_ampliada;
 
+//Nombre de la clase
 public class LamparaTest {
+
+    // Método main o puerta de entrada
     public static void main(String[] args) {
+
+        // Creamos una lámpara y probamos subir, bajar y conmutar
         System.out.println("--- Una lámpara ---");
         Lampara mesa = new Lampara("Mesa", 10); // 10 W
-        System.out.println(mesa);               // Apagada, intensidad 0
+        System.out.println(mesa);               // Debería estar apagada y con intensidad 0
 
         mesa.encender();
         System.out.println("Encendida: " + mesa);
@@ -21,12 +28,14 @@ public class LamparaTest {
         mesa.conmutar();                         // Estaba apagada: se enciende
         System.out.println("Conmutar:  " + mesa);
 
+        // Probamos todos los modos
         System.out.println("\n--- Modos (enum) ---");
         for (ModoLuz modo : ModoLuz.values()) { // values() devuelve todas las constantes del enum
             mesa.aplicarModo(modo);
             System.out.println(modo + " -> " + mesa.getIntensidad() + " %");
         }
 
+        // Probamos el consumo
         System.out.println("\n--- Consumo ---");
         Lampara techo = new Lampara("Techo", 60);
         techo.encender();
@@ -35,8 +44,9 @@ public class LamparaTest {
         techo.usar(4);                   // 60 × 0,15 × 4 = 36 Wh
         techo.apagar();
         techo.usar(10);                  // Apagada: no suma
-        System.out.println(techo);       // 156 Wh
+        System.out.println(techo);       // Debería dar 156 Wh
 
+        // Probamos una habitación con tres lámparas
         System.out.println("\n--- Habitación ---");
         Habitacion salon = new Habitacion("Salón");
         salon.anadir(new Lampara("Techo", 60));
@@ -47,7 +57,7 @@ public class LamparaTest {
         salon.aplicarModo(ModoLuz.LECTURA);
         salon.usar(2);                   // 88 × 0,7 × 2 = 123,2 Wh
         salon.mostrar();
-        System.out.printf("Consumo total: %.1f Wh%n", salon.consumoTotal()); // 211,2
+        System.out.printf("Consumo total: %.1f Wh%n", salon.consumoTotal()); // Debería dar 211,2
         salon.apagarTodas();
         salon.mostrar();
     }

@@ -1,25 +1,31 @@
 //Autor: JAPR
 //Fecha: 28/Nov/2026
-//Minijuego Ahorcado.java (ampliación de los minijuegos de UT02-UT03)
-//Enunciado: el ordenador elige una palabra al azar de una lista. El jugador dice letras;
-//cada fallo resta una vida (hay 6). Se gana al descubrir la palabra y se pierde sin vidas.
-//No se puede repetir letra, solo valen letras de la A a la Z y la Ñ, y se muestran las falladas.
-//Ejecutar: javac Ahorcado.java && java Ahorcado
+//Realiza el juego del ahorcado: el ordenador elige una palabra al azar de una lista y el jugador dice letras.
+//Cada fallo resta una vida (hay 6). Se gana al descubrir la palabra y se pierde al quedarse sin vidas.
+//No se puede repetir letra, solo valen letras de la A a la Z y la Ñ, y se muestran las letras falladas.
 
+//Importamos Random y el scanner
 import java.util.Random;
 import java.util.Scanner;
 
+//Nombre de la clase
 public class Ahorcado {
-    // Palabras sin tildes para no complicar la comparación de letras
+
+    // Constantes: palabras sin tildes para no complicar la comparación de letras, y las vidas
     static final String[] PALABRAS = {"PROGRAMACION", "VARIABLE", "BUCLE", "ARRAY", "OBJETO", "COMPILADOR", "EXCEPCION"};
     static final int VIDAS = 6;
 
+    // Método main o puerta de entrada
     public static void main(String[] args) {
+
+        // Activamos el scanner
         Scanner sc = new Scanner(System.in);
-        // Si se pasa un número como argumento, se usa como semilla (sirve para probar el juego)
+
+        // Elegimos la palabra. Si nos pasan un número como argumento, lo usamos como semilla (sirve para probar el juego)
         Random azar = args.length > 0 ? new Random(Long.parseLong(args[0])) : new Random();
         String palabra = PALABRAS[azar.nextInt(PALABRAS.length)];
 
+        // Declaramos arrays y variables
         char[] descubierta = new char[palabra.length()]; // Lo que ve el jugador
         for (int i = 0; i < descubierta.length; i++) {
             descubierta[i] = '_';
@@ -29,12 +35,16 @@ public class Ahorcado {
         int vidas = VIDAS;
         int pendientes = palabra.length(); // Letras que faltan por descubrir
 
+        // Bucle del juego: seguimos mientras queden vidas y letras por descubrir
         System.out.println("=== AHORCADO === (" + palabra.length() + " letras, " + VIDAS + " vidas)");
         while (vidas > 0 && pendientes > 0) {
-            System.out.println("\n" + new String(descubierta).replace("", " ").trim()); // Espacios entre letras
+            // Mostramos cómo va la partida
+            System.out.println("\n" + new String(descubierta).replace("", " ").trim()); // Ponemos espacios entre letras
             System.out.println("Vidas: " + vidas + " | Falladas: " + falladas);
+
+            // Pedimos la letra
             System.out.print("Letra: ");
-            if (!sc.hasNextLine()) { // Si se acaba la entrada (por ejemplo, en una prueba), se sale
+            if (!sc.hasNextLine()) { // Si se acaba la entrada (por ejemplo, en una prueba), salimos
                 break;
             }
             String entrada = sc.nextLine().trim().toUpperCase();
@@ -42,6 +52,8 @@ public class Ahorcado {
                 System.out.println("Escribe una sola letra.");
                 continue;
             }
+
+            // Comprobamos que es una letra y calculamos su posición en el array de usadas
             char letra = entrada.charAt(0);
             int indice;
             if (letra == 'Ñ') {
@@ -58,6 +70,7 @@ public class Ahorcado {
             }
             usadas[indice] = true;
 
+            // Buscamos la letra en la palabra
             boolean acierto = false;
             for (int i = 0; i < palabra.length(); i++) {
                 if (palabra.charAt(i) == letra) { // Puede aparecer varias veces
@@ -66,6 +79,7 @@ public class Ahorcado {
                     acierto = true;
                 }
             }
+            // Si no está, quitamos una vida
             if (!acierto) {
                 vidas--;
                 falladas.append(letra).append(' ');
@@ -73,6 +87,7 @@ public class Ahorcado {
             }
         }
 
+        // Veredicto final
         if (pendientes == 0) {
             System.out.println("\n¡Has ganado! La palabra era " + palabra + " (te sobraron " + vidas + " vidas).");
         } else {

@@ -1,15 +1,22 @@
 //Autor: JAPR
 //Fecha: 29/Nov/2026
-//Lógica Conversor.java (sin Swing)
+//Clase Conversor.java
+//Lógica del conversor (sin Swing): pasa temperaturas entre Celsius, Fahrenheit y Kelvin.
 
+//Carpeta a la que pertenece
 package conversor_temperatura;
 
+//Nombre de la clase
 public final class Conversor {
+
+    // 1.Constantes
     public static final double CERO_ABSOLUTO_C = -273.15;
 
-    private Conversor() { } // Solo métodos static
+    // 2.Constructor
+    private Conversor() { } // Lo hacemos privado porque solo tiene métodos static
 
-    // Cualquier escala → Celsius. switch sobre un enum: se escribe la constante sin "Escala."
+    // 3.Métodos
+    // De cualquier escala a Celsius. En un switch sobre un enum escribimos la constante sin "Escala."
     public static double aCelsius(double valor, Escala desde) {
         switch (desde) {
             case CELSIUS:    return valor;
@@ -19,7 +26,7 @@ public final class Conversor {
         }
     }
 
-    // Celsius → cualquier escala
+    // De Celsius a cualquier escala
     public static double desdeCelsius(double c, Escala hacia) {
         switch (hacia) {
             case CELSIUS:    return c;
@@ -29,7 +36,8 @@ public final class Conversor {
         }
     }
 
-    // Pasar siempre por Celsius evita escribir las 6 fórmulas cruzadas
+    // MÉTODO PARA CONVERTIR
+    // Pasamos siempre por Celsius: así no hay que escribir las 6 fórmulas cruzadas
     public static double convertir(double valor, Escala desde, Escala hacia) {
         double c = aCelsius(valor, desde);
         if (c < CERO_ABSOLUTO_C - 1e-9) { // 1e-9: margen por el redondeo de los double

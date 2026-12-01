@@ -1,13 +1,18 @@
 //Autor: JAPR
 //Fecha: 01/Dic/2026
-//Programa PruebaGimnasio.java
+//Clase PruebaGimnasio.java
+//Prueba el gimnasio: inscripciones con todas sus reglas, la lista de espera, las cuotas y la facturación.
 
+//Carpeta a la que pertenece
 package gimnasio;
 
+//Importamos DayOfWeek
 import java.time.DayOfWeek;
 
+//Nombre de la clase
 public class PruebaGimnasio {
 
+    // Método que apunta a un socio y muestra el resultado o el error
     private static void apuntar(Gimnasio g, Socio s, String clase) {
         try {
             System.out.println("  " + s + " -> " + clase + ": " + (g.apuntar(s.getNumero(), clase) ? "plaza" : "lista de espera"));
@@ -16,18 +21,22 @@ public class PruebaGimnasio {
         }
     }
 
+    // Método main o puerta de entrada
     public static void main(String[] args) throws GimnasioException { // Las altas de ejemplo no fallan
+
+        // Creamos el gimnasio y sus clases
         Gimnasio g = new Gimnasio();
         g.anadirClase(new Clase("Spinning", DayOfWeek.MONDAY, 2));
         g.anadirClase(new Clase("Yoga", DayOfWeek.WEDNESDAY, 3));
         g.anadirClase(new Clase("Pilates", DayOfWeek.FRIDAY, 3));
 
-        // Socios inventados
+        // Damos de alta a los socios (inventados)
         Socio ana = g.alta("Ana", 22, TipoCuota.BASICA);     // Joven: 20 % menos
         Socio luis = g.alta("Luis", 35, TipoCuota.PLUS);
         Socio marta = g.alta("Marta", 41, TipoCuota.PREMIUM);
         Socio pedro = g.alta("Pedro", 19, TipoCuota.PLUS);
 
+        // Probamos las inscripciones
         System.out.println("--- Inscripciones ---");
         apuntar(g, ana, "Spinning");
         apuntar(g, luis, "Spinning");
@@ -41,6 +50,7 @@ public class PruebaGimnasio {
         luis.setAlCorriente(false);
         apuntar(g, luis, "Yoga");      // Recibos pendientes
 
+        // Probamos una baja con gente esperando
         System.out.println("\n--- Baja con lista de espera ---");
         Clase spinning = g.getClase("Spinning");
         System.out.println("Spinning: " + spinning.getInscritos() + " | espera: " + spinning.getEspera());
@@ -50,11 +60,13 @@ public class PruebaGimnasio {
         Socio otro = g.desapuntar(pedro.getNumero(), "Spinning"); // Pedro estaba esperando: no libera plaza
         System.out.println("Pedro sale de la espera; entra: " + (otro == null ? "nadie" : otro));
 
+        // Mostramos las cuentas
         System.out.println("\n--- Cuentas ---");
         System.out.printf("Cuota de Ana: %.2f € | de Luis: %.2f €%n", ana.cuotaMensual(), luis.cuotaMensual());
         System.out.printf("Facturación mensual: %.2f €%n", g.facturacionMensual());
         System.out.println("Ocupación (%): " + g.ocupacion());
 
+        // Probamos el error de la edad mínima
         try {
             g.alta("Hugo", 14, TipoCuota.BASICA);
         } catch (GimnasioException e) {

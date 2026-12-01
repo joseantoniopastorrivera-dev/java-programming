@@ -1,16 +1,23 @@
 //Autor: JAPR
 //Fecha: 28/Nov/2026
 //Clase abstracta Empleado.java
+//Padre de todos los empleados: valida el DNI, calcula la retención por tramos y se ordena por DNI.
 
+//Carpeta a la que pertenece
 package nominas_ampliado;
 
+//Nombre de la clase
 // Una clase hereda de una sola clase, pero puede implementar varias interfaces
 public abstract class Empleado implements Tributable, Comparable<Empleado> {
+
+    // 1.Atributos
     protected final String nombre;
     protected final String dni;
 
+    // 2.Constructor
     public Empleado(String nombre, String dni) {
-        if (dni == null || dni.trim().isEmpty()) { // trim().isEmpty(): vale para Java 8 (isBlank es de Java 11)
+        // Comprobamos que el DNI no está vacío
+        if (dni == null || dni.trim().isEmpty()) { // trim().isEmpty() vale para Java 8 (isBlank es de Java 11)
             throw new IllegalArgumentException("El DNI no puede estar vacío");
         }
         this.nombre = nombre;
@@ -25,9 +32,12 @@ public abstract class Empleado implements Tributable, Comparable<Empleado> {
         return valor;
     }
 
+    // 3.Getters
     public String getDni() { return dni; }
     public String getNombre() { return nombre; }
 
+    // 4.Métodos
+    // MÉTODO DE LA RETENCIÓN
     // Tramos simplificados de ejemplo (no son los oficiales)
     @Override
     public double tipoRetencion() {
@@ -46,6 +56,7 @@ public abstract class Empleado implements Tributable, Comparable<Empleado> {
         return this.dni.compareTo(otro.dni);
     }
 
+    // 5.toString
     @Override
     public String toString() {
         return String.format("%-17s %-10s %-8s bruto %8.2f € | retención %2.0f %% | neto %8.2f €",

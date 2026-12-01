@@ -33,6 +33,7 @@ Ejercicios y proyectos de Java organizados por unidad. No es un único proyecto:
 - Proyectos con `pom.xml` (Java 17; JDBC usa `mysql-connector-j`): desde el IDE, o `mvn compile exec:java -Dexec.mainClass=<paquete.ClasePrincipal>` (ningún pom configura `exec-maven-plugin`).
 
 ## Notas
+- Comentarios y cabeceras de todo `.java`: sigue `ESTILO-COMENTARIOS.md` (mi forma de comentar).
 - Paquetes de los proyectos Maven: `com.japr.*`, salvo `ut04-programacion-orientada-a-objetos/empleados/` (`com.example`).
 
 ## Karpathy guidelines
