@@ -1,19 +1,25 @@
 //Autor: JAPR
 //Fecha: 28/Nov/2026
-//Programa principal PruebaExcepciones.java
+//Clase PruebaExcepciones.java
+//Programa principal: crea varios ficheros de configuración de prueba y muestra cómo se capturan sus errores.
 
+//Carpeta a la que pertenece
 package excepciones_ampliado;
 
+//Importamos las clases que necesitamos
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 
+//Nombre de la clase
 public class PruebaExcepciones {
-    private static int intentos = 0; // Lo incrementa el finally
 
-    // Lee un fichero y muestra el resultado o el error con su causa
+    // Contador que incrementa el finally
+    private static int intentos = 0;
+
+    // Método que lee un fichero y muestra el resultado o el error con su causa
     private static void probar(Path fichero) {
         System.out.println("\n>> " + fichero.getFileName());
         try {
@@ -34,10 +40,14 @@ public class PruebaExcepciones {
         }
     }
 
+    // Método main o puerta de entrada
     public static void main(String[] args) throws IOException { // Si falla crear los ficheros, el programa para
-        Path carpeta = Files.createTempDirectory("config"); // Carpeta temporal del sistema: no ensucia el repo
 
-        Path bien = carpeta.resolve("bien.conf"); // resolve: une la carpeta y el nombre
+        // Creamos una carpeta temporal del sistema para no ensuciar el repo
+        Path carpeta = Files.createTempDirectory("config");
+
+        // Creamos los ficheros de prueba
+        Path bien = carpeta.resolve("bien.conf"); // resolve une la carpeta y el nombre
         Files.write(bien, Arrays.asList("# Comentario", "servidor = localhost", "", "puerto=8080", "usuario=japr"),
                 StandardCharsets.UTF_8);
         Path sinUsuario = carpeta.resolve("sin-usuario.conf");
@@ -48,6 +58,7 @@ public class PruebaExcepciones {
         Files.write(numeroMal, Arrays.asList("servidor=localhost", "puerto=ochenta"), StandardCharsets.UTF_8);
         Path noExiste = carpeta.resolve("no-existe.conf");
 
+        // Probamos cada fichero
         probar(bien);
         probar(sinUsuario);
         probar(lineaMal);
@@ -56,7 +67,7 @@ public class PruebaExcepciones {
 
         System.out.println("\nIntentos contados en finally: " + intentos);
 
-        // Limpieza: se borran los ficheros y la carpeta temporal
+        // Limpiamos: borramos los ficheros y la carpeta temporal
         for (Path p : new Path[] {bien, sinUsuario, lineaMal, numeroMal}) {
             Files.deleteIfExists(p);
         }
