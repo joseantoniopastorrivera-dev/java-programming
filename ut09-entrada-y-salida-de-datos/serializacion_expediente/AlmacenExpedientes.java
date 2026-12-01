@@ -1,9 +1,12 @@
 //Autor: JAPR
 //Fecha: 29/Nov/2026
-//Clase AlmacenExpedientes.java: guardar y cargar objetos
+//Clase AlmacenExpedientes.java
+//Guarda un expediente entero en un fichero de objetos y lo vuelve a cargar, controlando los ficheros que no valen.
 
+//Carpeta a la que pertenece
 package serializacion_expediente;
 
+//Importamos las clases que necesitamos
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -11,10 +14,14 @@ import java.io.StreamCorruptedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+//Nombre de la clase
 public final class AlmacenExpedientes {
 
-    private AlmacenExpedientes() { }
+    // 1.Constructor
+    private AlmacenExpedientes() { } // Lo hacemos privado porque solo tiene métodos static
 
+    // 2.Métodos
+    // MÉTODO PARA GUARDAR
     public static void guardar(Expediente e, Path fichero) throws IOException {
         // ObjectOutputStream envuelve el flujo de bytes del fichero y sabe convertir objetos en bytes
         try (ObjectOutputStream out = new ObjectOutputStream(Files.newOutputStream(fichero))) {
@@ -22,6 +29,7 @@ public final class AlmacenExpedientes {
         }
     }
 
+    // MÉTODO PARA CARGAR
     public static Expediente cargar(Path fichero) throws IOException {
         try (ObjectInputStream in = new ObjectInputStream(Files.newInputStream(fichero))) {
             Object leido = in.readObject();   // readObject devuelve Object: hay que comprobar el tipo
