@@ -1,14 +1,19 @@
 //Autor: JAPR
 //Fecha: 01/Dic/2026
-//Programa PruebaRango.java
+//Clase PruebaRango.java
+//Prueba el rango: recorridos, tamaño y contiene en muchos casos, un rango enorme, el límite de int y los errores.
 
+//Carpeta a la que pertenece
 package iterador_rango;
 
+//Importamos las clases que necesitamos
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+//Nombre de la clase
 public class PruebaRango {
 
+    // Método que recorre un rango con for-each y lo devuelve como texto
     private static String listar(Rango r) {
         StringBuilder sb = new StringBuilder();
         for (int x : r) {
@@ -17,14 +22,17 @@ public class PruebaRango {
         return sb.toString().trim();
     }
 
+    // Método main o puerta de entrada
     public static void main(String[] args) {
+
+        // Mostramos algunos rangos
         System.out.println(new Rango(0, 5) + ": " + listar(new Rango(0, 5)));
         System.out.println(new Rango(1, 20, 4) + ": " + listar(new Rango(1, 20, 4)));
         System.out.println(new Rango(10, 0, -3) + ": " + listar(new Rango(10, 0, -3)));
         System.out.println(new Rango(5, 5) + ": [" + listar(new Rango(5, 5)) + "] (vacío)");
         System.out.println(new Rango(0, 5, -1) + ": [" + listar(new Rango(0, 5, -1)) + "] (vacío, sentido contrario)");
 
-        // tamanio() calculado frente a contar recorriendo, en muchos rangos
+        // Comparamos tamanio() calculado con contar recorriendo, en muchos rangos
         int fallos = 0;
         for (int d = -6; d <= 6; d++) {
             for (int h = -6; h <= 6; h++) {
@@ -52,6 +60,7 @@ public class PruebaRango {
         // Cerca del máximo de int: el contador long evita que se desborde y vuelva a empezar
         System.out.println("Últimos valores de int: " + listar(new Rango(Integer.MAX_VALUE - 4, Integer.MAX_VALUE, 2)));
 
+        // Probamos los errores
         Iterator<Integer> it = new Rango(0, 1).iterator();
         it.next();
         try {

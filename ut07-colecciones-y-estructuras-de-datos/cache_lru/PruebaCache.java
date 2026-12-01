@@ -1,10 +1,15 @@
 //Autor: JAPR
 //Fecha: 30/Nov/2026
-//Programa PruebaCache.java
+//Clase PruebaCache.java
+//Prueba el orden de expulsión de la caché y la usa para memoizar Fibonacci, comparando tiempos.
 
+//Carpeta a la que pertenece
 package cache_lru;
 
+//Nombre de la clase
 public class PruebaCache {
+
+    // Caché para guardar los Fibonacci ya calculados
     private static final CacheLRU<Integer, Long> memo = new CacheLRU<>(100);
 
     // Fibonacci recursivo sin caché: recalcula lo mismo muchísimas veces (coste exponencial)
@@ -12,7 +17,7 @@ public class PruebaCache {
         return n < 2 ? n : fibLento(n - 1) + fibLento(n - 2);
     }
 
-    // Con caché: cada valor se calcula una vez y se guarda (memoización)
+    // Con caché: calculamos cada valor una vez y lo guardamos (memoización)
     static long fibRapido(int n) {
         if (n < 2) return n;
         Long guardado = memo.obtener(n); // Long y no long: null significa "no está"
@@ -24,7 +29,10 @@ public class PruebaCache {
         return r;
     }
 
+    // Método main o puerta de entrada
     public static void main(String[] args) {
+
+        // Probamos el orden de expulsión con capacidad 3
         System.out.println("--- Orden de expulsión (capacidad 3) ---");
         CacheLRU<String, Integer> c = new CacheLRU<>(3);
         c.put("a", 1);
@@ -39,6 +47,7 @@ public class PruebaCache {
         c.obtener("x");
         System.out.println("Aciertos: " + c.getAciertos() + " | fallos: " + c.getFallos());
 
+        // Comparamos Fibonacci con y sin caché
         System.out.println("\n--- Memoización de Fibonacci ---");
         long t0 = System.nanoTime();
         long lento = fibLento(35);

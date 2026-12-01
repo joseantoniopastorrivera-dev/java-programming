@@ -1,12 +1,15 @@
 //Autor: JAPR
 //Fecha: 28/Nov/2026
-//Programa principal PruebaBiblioteca.java
+//Clase PruebaBiblioteca.java
+//Programa principal: préstamos correctos y con error, disponibles, devoluciones, búsqueda por autor y equals.
 
+//Carpeta a la que pertenece
 package biblioteca_ampliada;
 
+//Nombre de la clase
 public class PruebaBiblioteca {
 
-    // Método auxiliar: evita repetir el mismo try-catch en cada préstamo
+    // Método auxiliar: así no repetimos el mismo try-catch en cada préstamo
     private static void intentarPrestar(Biblioteca b, int socio, String isbn) {
         try {
             b.prestar(socio, isbn);
@@ -18,7 +21,10 @@ public class PruebaBiblioteca {
         }
     }
 
+    // Método main o puerta de entrada
     public static void main(String[] args) {
+
+        // Creamos la biblioteca con sus libros y socios
         Biblioteca b = new Biblioteca();
         b.anadirLibro(new Libro("Don Quijote", "Cervantes", "111"));
         b.anadirLibro(new Libro("Novelas ejemplares", "Cervantes", "112"));
@@ -28,6 +34,7 @@ public class PruebaBiblioteca {
         b.anadirSocio(new Socio(1, "JAPR"));
         b.anadirSocio(new Socio(2, "Ana"));
 
+        // Probamos los préstamos
         System.out.println("--- Préstamos ---");
         intentarPrestar(b, 1, "111");
         intentarPrestar(b, 1, "222");
@@ -37,11 +44,13 @@ public class PruebaBiblioteca {
         intentarPrestar(b, 2, "999"); // No existe
         intentarPrestar(b, 9, "112"); // Socio inexistente
 
+        // Mostramos los disponibles
         System.out.println("\n--- Disponibles (por título) ---");
         for (Libro l : b.librosDisponibles()) {
             System.out.println("  " + l);
         }
 
+        // Probamos la devolución
         System.out.println("\n--- Devolución ---");
         b.devolver(1, "111");
         System.out.println("JAPR devuelve 111");
@@ -52,6 +61,7 @@ public class PruebaBiblioteca {
             System.out.println("Error: " + e.getMessage());
         }
 
+        // Buscamos por autor
         System.out.println("\n--- Libros de \"galdós\" (sin distinguir mayúsculas) ---");
         for (Libro l : b.buscarPorAutor("GALDÓS")) {
             System.out.println("  " + l);

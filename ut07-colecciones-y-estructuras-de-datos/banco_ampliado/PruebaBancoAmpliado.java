@@ -1,12 +1,19 @@
 //Autor: JAPR
 //Fecha: 28/Nov/2026
-//Programa principal PruebaBancoAmpliado.java
+//Clase PruebaBancoAmpliado.java
+//Programa principal: abre cuentas, ingresa, retira, transfiere, calcula intereses y prueba todos los errores.
 
+//Carpeta a la que pertenece
 package banco_ampliado;
 
+//Nombre de la clase
 public class PruebaBancoAmpliado {
+
+    // Método main o puerta de entrada
     public static void main(String[] args) {
-        Banco banco = new Banco("Banco DAM"); // Nombre inventado: no se usa ningún banco real
+
+        // Creamos el banco
+        Banco banco = new Banco("Banco DAM"); // Nombre inventado: no usamos ningún banco real
 
         // Polimorfismo: variables de tipo Cuenta que guardan objetos de las hijas
         Cuenta cc = new CuentaCorriente("ES01", "JAPR", 1000, 300); // 300 € de descubierto
@@ -24,7 +31,7 @@ public class PruebaBancoAmpliado {
         cc.ingresar(250); // 1000 + 250 = 1250
         try { // retirar() declara una excepción comprobada: hay que capturarla
             cc.retirar(1400); // 1250 + 300 de descubierto = 1550 disponibles: cabe
-            System.out.printf("Saldo de ES01 tras retirar 1400: %.2f €%n", cc.getSaldo()); // -150
+            System.out.printf("Saldo de ES01 tras retirar 1400: %.2f €%n", cc.getSaldo()); // Debería dar -150
         } catch (SaldoInsuficienteException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -39,7 +46,7 @@ public class PruebaBancoAmpliado {
         System.out.println("\n--- 4. Ingreso no válido ---");
         try {
             cc.ingresar(-20);
-        } catch (IllegalArgumentException e) { // No comprobada: se captura porque queremos verla
+        } catch (IllegalArgumentException e) { // No comprobada: la capturamos porque queremos verla
             System.out.println("Error: " + e.getMessage());
         }
 
