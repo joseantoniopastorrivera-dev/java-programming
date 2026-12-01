@@ -1,20 +1,27 @@
 //Autor: JAPR
 //Fecha: 01/Dic/2026
-//Programa PruebaMultimedia.java
+//Clase PruebaMultimedia.java
+//Prueba el catálogo: préstamos de libros, películas y revistas, disponibles, devoluciones y búsquedas.
 
+//Carpeta a la que pertenece
 package biblioteca_multimedia;
 
+//Nombre de la clase
 public class PruebaMultimedia {
 
+    // Método que intenta prestar y muestra el resultado o el error
     private static void prestar(Catalogo c, String codigo) {
         try {
             System.out.println("Préstamo de " + codigo + ": " + c.prestar(codigo) + " días");
-        } catch (IllegalStateException | UnsupportedOperationException | IllegalArgumentException e) {
+        } catch (IllegalStateException | UnsupportedOperationException | IllegalArgumentException e) { // Multicatch: varias excepciones en un solo catch
             System.out.println("Préstamo de " + codigo + ": " + e.getMessage());
         }
     }
 
+    // Método main o puerta de entrada
     public static void main(String[] args) {
+
+        // Creamos el catálogo y añadimos los recursos
         Catalogo c = new Catalogo();
         c.anadir(new Libro("L1", "Don Quijote de la Mancha", 1605, "Cervantes", 1200));
         c.anadir(new Libro("L2", "Java para principiantes", 2024, "Autora inventada", 480));
@@ -25,6 +32,7 @@ public class PruebaMultimedia {
         System.out.println("--- Catálogo ---");
         c.mostrar();
 
+        // Probamos los préstamos
         System.out.println("\n--- Préstamos ---");
         prestar(c, "L1"); // Libro: 21 días
         prestar(c, "P1"); // Película de este año: novedad, 3 días
@@ -33,11 +41,13 @@ public class PruebaMultimedia {
         prestar(c, "R1"); // Las revistas no se prestan
         prestar(c, "X9"); // No existe
 
+        // Mostramos los disponibles
         System.out.println("\nDisponibles: " + c.disponibles().size());
         for (Recurso r : c.disponibles()) {
             System.out.println("  " + r);
         }
 
+        // Probamos la devolución
         c.devolver("L1");
         System.out.println("\nTras devolver L1, disponibles: " + c.disponibles().size());
         try {
@@ -46,6 +56,7 @@ public class PruebaMultimedia {
             System.out.println("Error: " + e.getMessage());
         }
 
+        // Probamos las búsquedas
         System.out.println("\nBuscar \"java\": " + c.buscarPorTitulo("java").size() + " resultado(s)");
         System.out.println("Antigüedad del Quijote en 2026: " + c.buscarPorCodigo("L1").antiguedad(2026) + " años");
     }
