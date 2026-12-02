@@ -1,47 +1,62 @@
-# Programación en Java - 1º DAM
+<p align="center">
+  <img src="docs/assets/header.svg" alt="Java Programming: Programming, 1st year of DAM, Java 17" width="100%">
+</p>
 
-Repositorio dedicado a las prácticas, ejercicios, Unidades de Trabajo (UT) y proyectos desarrollados en el lenguaje **Java** dentro del módulo de **Programación** de 1º de DAM (Desarrollo de Aplicaciones Multiplataforma).
+<p align="center"><b>Practicals, exercises and projects in Java for the Programming module.</b></p>
 
----
-
-## 📁 Estructura del Repositorio
-
-El contenido se organiza de manera modular por unidades y bloques de aprendizaje oficiales:
-
-* **`ut01-introduccion-a-la-programacion/`** : Algoritmia, pseudocódigo inicial y primeras estructuras de control en PSeInt.
-* **`ut02-ut03-fundamentos-y-estructuras-java/`** : Sintaxis de Java, tipos de datos, estructuras de control, bucles anidados, vectores/arrays y algoritmos de ordenación (Burbuja, Inserción, Selección y Mezcla).
-* **`ut04-programacion-orientada-a-objetos/`** : Introducción a la POO, clases, atributos privados, constructores y métodos de validación (`Localidad`, `Persona`, `Biblioteca`, `Quiniela`, etc.).
-* **`ut05-programacion-orientada-a-objetos-avanzada/`** : Herencia, polimorfismo, clases abstractas, interfaces y proyectos prácticos (`Vehículos`, `Empleados`, `Taller`).
-* **`ut06-manejo-de-excepciones/`** : Control de errores en tiempo de ejecución, bloques `try-catch` y excepciones personalizadas.
-* **`ut07-colecciones-y-estructuras-de-datos/`** : Estructuras de datos dinámicas, colecciones (`ArrayList`, listas enlazadas), diccionarios y mapas.
-* **`ut08-interfaces-graficas-swing/`** : Desarrollo de interfaces de usuario con Java Swing, gestión de eventos y formularios interactivos (Calculadora).
-* **`ut09-entrada-y-salida-de-datos/`** : Gestión de ficheros y flujos de datos en Java mediante `File`, `FileWriter`, `BufferedWriter` y `PrintWriter`.
-* **`ut10-acceso-a-bases-de-datos-jdbc/`** : Conexión de Java con bases de datos relacionales MySQL mediante JDBC, sentencias preparadas (`PreparedStatement`) y arquitectura DAO.
-* **`ut11-simulacros-de-examen/`** : Casos prácticos integrales y simulacros de examen (Gestión de alquileres de vehículos y App de gestión de pedidos con mapas y capas).
-* **`repaso-2026-2027/`** : Repaso de Java al empezar 2º de DAM. Seis fichas de un juego RPG por fases (`fase-1/` a `fase-6/`), cada una con su enunciado en PDF y la solución en `App.java`.
-
-### ➕ Ampliaciones (noviembre de 2026)
-
-Ejercicios del curso ampliados y resueltos con comentarios línea a línea. Cada carpeta trae su `ENUNCIADO.md` y está junto a su ejercicio original, que no se modifica:
-
-* **UT02-UT03:** búsqueda binaria, QuickSort y ShellSort (`10-algoritmos-ordenacion/ampliacion/`), `Palindromos.java` y el minijuego `Ahorcado.java`.
-* **UT04:** `lampara_ampliada/` (enum de modos y consumo), `intervalo_ampliado/` (inmutable, `Comparable` y fusión de intervalos) y `quiniela_ampliada/` (dobles, triples y premios).
-* **UT05:** `proyecto-empleados/nominas_ampliado/` (interfaz con método `default`, `Comparable` y `Comparator`).
-* **UT06:** `excepciones_ampliado/` (jerarquía propia, excepciones encadenadas y `try-with-resources`).
-* **UT07:** `banco_ampliado/`, `biblioteca_ampliada/`, `dni_ampliado/`, `agenda_contactos/` y `cola_supermercado/` (`HashMap`, `TreeMap`, `HashSet`, `ArrayDeque`).
-* **UT09:** `inventario_csv/` (guardar y cargar objetos en CSV).
+1st year of DAM (Multiplatform Application Development). The repository follows the official work units (UT) and learning blocks.
 
 ---
 
-## 🛠️ Entorno y Tecnologías
+## Units
 
-* **Lenguaje:** Java
-* **Entorno de Desarrollo:** Visual Studio Code / Eclipse
-* **Base de Datos:** MySQL / JDBC
-* **Control de Versiones:** Git / GitHub / GitHub Desktop
+| Folder | Topics |
+| --- | --- |
+| `ut01-introduccion-a-la-programacion/` | Algorithms, early pseudocode and first control structures in PSeInt |
+| `ut02-ut03-fundamentos-y-estructuras-java/` | Java syntax, data types, control structures, nested loops, arrays and sorting algorithms (bubble, insertion, selection and merge) |
+| `ut04-programacion-orientada-a-objetos/` | Introduction to OOP: classes, private attributes, constructors and validation methods (`Localidad`, `Persona`, `Biblioteca`, `Quiniela` and more) |
+| `ut05-programacion-orientada-a-objetos-avanzada/` | Inheritance, polymorphism, abstract classes, interfaces and projects (`Vehículos`, `Empleados`, `Taller`) |
+| `ut06-manejo-de-excepciones/` | Runtime error handling, `try-catch` blocks and custom exceptions |
+| `ut07-colecciones-y-estructuras-de-datos/` | Dynamic data structures, collections (`ArrayList`, linked lists), dictionaries and maps |
+| `ut08-interfaces-graficas-swing/` | User interfaces with Java Swing, event handling and interactive forms (Calculator) |
+| `ut09-entrada-y-salida-de-datos/` | Files and data streams with `File`, `FileWriter`, `BufferedWriter` and `PrintWriter` |
+| `ut10-acceso-a-bases-de-datos-jdbc/` | Connecting Java to MySQL with JDBC, prepared statements (`PreparedStatement`) and the DAO pattern |
+| `ut11-simulacros-de-examen/` | Integrated case studies and mock exams (vehicle rental management and an order management app with maps and layers) |
+| `repaso-2026-2027/` | Java review at the start of the 2nd year: six worksheets for a phased RPG game (`fase-1/` to `fase-6/`), each with its PDF brief and the solution in `App.java` |
+
+<details>
+<summary><b>Extensions (November 2026)</b></summary>
+
+Course exercises extended and solved with line-by-line comments. Each folder has its own `ENUNCIADO.md` and sits next to its original exercise, which stays unchanged.
+
+| Unit | Extensions |
+| --- | --- |
+| UT02-UT03 | Binary search, QuickSort and ShellSort (`10-algoritmos-ordenacion/ampliacion/`), `Palindromos.java` and the `Ahorcado.java` hangman game |
+| UT04 | `lampara_ampliada/` (mode enum and power use), `intervalo_ampliado/` (immutable, `Comparable` and interval merging) and `quiniela_ampliada/` (doubles, triples and prizes) |
+| UT05 | `proyecto-empleados/nominas_ampliado/` (interface with a `default` method, `Comparable` and `Comparator`) |
+| UT06 | `excepciones_ampliado/` (own hierarchy, chained exceptions and `try-with-resources`) |
+| UT07 | `banco_ampliado/`, `biblioteca_ampliada/`, `dni_ampliado/`, `agenda_contactos/` and `cola_supermercado/` (`HashMap`, `TreeMap`, `HashSet`, `ArrayDeque`) |
+| UT09 | `inventario_csv/` (saving and loading objects as CSV) |
+
+</details>
+
+The comment style used in the code is described in [`ESTILO-COMENTARIOS.md`](ESTILO-COMENTARIOS.md).
 
 ---
 
-## 👨‍💻 Autor
+## Stack
 
-* **Autor:** José Antonio Pastor Rivera (`joseantoniopastorrivera-dev`)
+| Area | Tools |
+| --- | --- |
+| Language | Java |
+| IDEs | Visual Studio Code, Eclipse |
+| Database | MySQL with JDBC |
+| Version control | Git, GitHub, GitHub Desktop |
+
+---
+
+## Maintainer
+
+| | Name | GitHub | Role |
+| --- | --- | --- | --- |
+| <img src="https://github.com/joseantoniopastorrivera-dev.png?size=120" width="60" height="60" alt="José Antonio Pastor Rivera"> | **José Antonio Pastor Rivera** | [@joseantoniopastorrivera-dev](https://github.com/joseantoniopastorrivera-dev) | Student |
