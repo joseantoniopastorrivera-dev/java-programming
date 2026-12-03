@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Compile the self-checking exercises and run their test classes.
+# Each test class prints "Todas las pruebas correctas" on success and
+# "Fallos: n" on failure, always with exit code 0, so this script checks
+# the output line. Run it from the repository root.
+set -euo pipefail
+
+JAVAC_FLAGS=(--release 8 -Xlint:all -Xlint:-options -Werror -encoding UTF-8)
+SUCCESS_LINE="Todas las pruebas correctas"
+
+# Standalone programs: compile only (some read from the keyboard).
+STANDALONE=(
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/EuclidesMcdMcm.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroFeliz.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosArmstrong.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/SecuenciaLookAndSay.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/EliminarDuplicados.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/FrecuenciaNotas.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MezclarOrdenados.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MoverCerosAlFinal.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ParejaSuma.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SegundoMayor.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SubarrayMaximaSuma.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/TrianguloPascal.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PaseoAleatorio.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PiMontecarlo.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RaizNewton.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/SenoTaylor.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CifradoVigenere.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CodigoMorse.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/FormatoTitulo.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/InvertirPalabras.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Isograma.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/NumeroALetras.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Pangrama.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ValidadorContrasena.java
+)
+
+# Package folders: the folder name is the package name.
+PACKAGES=(
+  ut04-programacion-orientada-a-objetos/ascensor
+  ut04-programacion-orientada-a-objetos/cafetera
+  ut04-programacion-orientada-a-objetos/complejo
+  ut04-programacion-orientada-a-objetos/fecha
+  ut04-programacion-orientada-a-objetos/maquina_expendedora
+  ut04-programacion-orientada-a-objetos/termostato
+  ut04-programacion-orientada-a-objetos/vector2d
+  ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/formas_pago
+  ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/notificaciones
+  ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/personajes_rpg
+  ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/reproductor_multimedia
+  ut06-manejo-de-excepciones/almacen_stock
+  ut06-manejo-de-excepciones/conversor_seguro
+  ut06-manejo-de-excepciones/inscripcion_carrera
+  ut07-colecciones-y-estructuras-de-datos/anagramas_agrupados
+  ut07-colecciones-y-estructuras-de-datos/historial_navegador
+  ut07-colecciones-y-estructuras-de-datos/ranking_jugadores
+  ut09-entrada-y-salida-de-datos/estadisticas_texto
+  ut09-entrada-y-salida-de-datos/mezclar_ficheros
+  ut09-entrada-y-salida-de-datos/notas_csv
+  ut09-entrada-y-salida-de-datos/puntuaciones_binario
+)
+
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+failures=0
+
+echo "== Compiling ${#STANDALONE[@]} standalone programs"
+for file in "${STANDALONE[@]}"; do
+  if ! javac "${JAVAC_FLAGS[@]}" -d "$out/standalone" "$file"; then
+    echo "FAIL compile: $file"
+    failures=$((failures + 1))
+  fi
+done
+
+echo "== Compiling and running ${#PACKAGES[@]} package exercises"
+for dir in "${PACKAGES[@]}"; do
+  pkg=$(basename "$dir")
+  classes="$out/$pkg"
+  if ! javac "${JAVAC_FLAGS[@]}" -d "$classes" "$dir"/*.java; then
+    echo "FAIL compile: $dir"
+    failures=$((failures + 1))
+    continue
+  fi
+  # The test class is the one that prints the success line (Prueba*,
+  # or Combate in personajes_rpg).
+  tests=$(grep -l "$SUCCESS_LINE" "$dir"/*.java || true)
+  if [ -z "$tests" ]; then
+    echo "FAIL no test class in $dir"
+    failures=$((failures + 1))
+    continue
+  fi
+  for test in $tests; do
+    main="$pkg.$(basename "$test" .java)"
+    if output=$(timeout 60 java -cp "$classes" "$main" </dev/null 2>&1) \
+        && grep -qx "$SUCCESS_LINE" <<<"${output//$'\r'/}"; then
+      echo "ok   $main"
+    else
+      echo "FAIL $main"
+      echo "$output"
+      failures=$((failures + 1))
+    fi
+  done
+done
+
+if [ "$failures" -ne 0 ]; then
+  echo "$failures exercise(s) failed"
+  exit 1
+fi
+echo "All exercises passed"
