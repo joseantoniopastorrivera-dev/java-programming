@@ -8,7 +8,9 @@ set -euo pipefail
 JAVAC_FLAGS=(--release 8 -Xlint:all -Xlint:-options -Werror -encoding UTF-8)
 SUCCESS_LINE="Todas las pruebas correctas"
 
-# Standalone programs: compile only (some read from the keyboard).
+# Standalone programs: compile and run with empty stdin (those that read the
+# keyboard fall back to a default). Programs with self-checks must print the
+# success line; the rest must exit with code 0.
 STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/EuclidesMcdMcm.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroFeliz.java
@@ -65,10 +67,21 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 failures=0
 
-echo "== Compiling ${#STANDALONE[@]} standalone programs"
+echo "== Compiling and running ${#STANDALONE[@]} standalone programs"
 for file in "${STANDALONE[@]}"; do
   if ! javac "${JAVAC_FLAGS[@]}" -d "$out/standalone" "$file"; then
     echo "FAIL compile: $file"
+    failures=$((failures + 1))
+    continue
+  fi
+  main=$(basename "$file" .java)
+  if output=$(timeout 60 java -cp "$out/standalone" "$main" </dev/null 2>&1) \
+      && { ! grep -q "$SUCCESS_LINE" "$file" \
+           || grep -qx "$SUCCESS_LINE" <<<"${output//$'\r'/}"; }; then
+    echo "ok   $main"
+  else
+    echo "FAIL $main"
+    echo "$output"
     failures=$((failures + 1))
   fi
 done

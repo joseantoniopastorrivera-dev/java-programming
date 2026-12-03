@@ -31,6 +31,7 @@ public class PruebaPuntuaciones {
         System.out.println("El récord de 99999 entra en la posición " + pos);
         if (pos != 1 || tabla.getCantidad() != 10) fallos++;
         if (tabla.agregar("Malo", -1, 0L) != -1) fallos++;
+        if (new TablaPuntuaciones().agregar("Malo", -1, 0L) != -1) fallos++; // También con la tabla vacía
 
         // Guardamos y cargamos en otra tabla
         File f = File.createTempFile("records", ".dat");

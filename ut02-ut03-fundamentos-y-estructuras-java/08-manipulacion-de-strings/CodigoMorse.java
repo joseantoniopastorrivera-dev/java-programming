@@ -21,16 +21,19 @@ public class CodigoMorse {
         // Separamos el texto en palabras por uno o más espacios
         String[] palabras = texto.trim().toUpperCase().split("\\s+");
         for (int p = 0; p < palabras.length; p++) {
-            if (p > 0) {
-                sb.append(" / "); // Separador entre palabras
-            }
+            boolean primeraLetra = true; // Aún no hemos escrito ningún código de esta palabra
             // Traducimos cada letra de la palabra
             for (int i = 0; i < palabras[p].length(); i++) {
                 int pos = LETRAS.indexOf(palabras[p].charAt(i));
                 if (pos == -1) {
                     continue; // Ignoramos signos que no están en la tabla
                 }
-                if (i > 0) {
+                if (primeraLetra) {
+                    if (sb.length() > 0) {
+                        sb.append(" / "); // Separador entre palabras, solo si ya hay una palabra escrita
+                    }
+                    primeraLetra = false;
+                } else {
                     sb.append(' ');
                 }
                 sb.append(CODIGOS[pos]);
@@ -79,6 +82,10 @@ public class CodigoMorse {
             }
         }
         if (!aMorse("SOS").equals("... --- ...")) {
+            fallos++;
+        }
+        // Los signos que no están en la tabla no dejan espacios ni separadores de más
+        if (!aMorse("¡Hola").equals(aMorse("Hola")) || !aMorse("hola , mundo").equals(aMorse("hola mundo"))) {
             fallos++;
         }
 

@@ -19,6 +19,9 @@ public class FormatoTitulo {
 
     // MÉTODO QUE APLICA EL FORMATO
     static String aTitulo(String frase) {
+        if (frase.trim().isEmpty()) {
+            return ""; // Sin palabras no hay nada que capitalizar (split daría [""] y substring fallaría)
+        }
         String[] palabras = frase.trim().split("\\s+");
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < palabras.length; i++) {
@@ -41,8 +44,8 @@ public class FormatoTitulo {
 
         // Declaramos los títulos de prueba
         String[] entradas = {"  EL señor   de LOS anillos ", "la casa de papel", "cien años de soledad",
-            "a"};
-        String[] esperado = {"El Señor de los Anillos", "La Casa de Papel", "Cien Años de Soledad", "A"};
+            "a", "   "};
+        String[] esperado = {"El Señor de los Anillos", "La Casa de Papel", "Cien Años de Soledad", "A", ""};
         int fallos = 0;
 
         // Aplicamos el formato y comparamos
