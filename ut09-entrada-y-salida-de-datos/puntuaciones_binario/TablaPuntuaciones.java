@@ -34,6 +34,9 @@ public class TablaPuntuaciones {
     // 4.Métodos
     // MÉTODO AGREGAR: inserta en su sitio desplazando los peores hacia abajo
     public int agregar(String jugador, int pts, long fecha) {
+        if (pts < 0) {
+            return -1; // Una puntuación negativa no es un récord válido
+        }
         int pos = 0;
         while (pos < cantidad && puntos[pos] >= pts) {
             pos++; // Buscamos el primer récord peor que el nuevo
@@ -73,6 +76,10 @@ public class TablaPuntuaciones {
     public void cargar(File f) throws IOException {
         try (DataInputStream in = new DataInputStream(new BufferedInputStream(new FileInputStream(f)))) {
             cantidad = in.readInt();
+            if (cantidad < 0 || cantidad > MAX) {
+                cantidad = 0; // Dejamos la tabla vacía y avisamos: el fichero no es una tabla válida
+                throw new IOException("Fichero dañado: cantidad fuera de rango");
+            }
             for (int i = 0; i < cantidad; i++) {
                 jugadores[i] = in.readUTF();
                 puntos[i] = in.readInt();
