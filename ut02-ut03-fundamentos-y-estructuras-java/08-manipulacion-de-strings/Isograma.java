@@ -1,0 +1,49 @@
+//Autor: JAPR
+//Fecha: 03/Dic/2026
+//Escribe un programa que diga si una palabra es un isograma, es decir, si ninguna letra se repite.
+//No se distinguen mayúsculas de minúsculas y se ignoran espacios y guiones ("seis-uno" no lo es por la "s").
+//Ejemplo: "murciélago" es isograma; "programa" no, porque repite la "r", la "a"...
+
+//Nombre de la clase
+public class Isograma {
+
+    // MÉTODO QUE COMPRUEBA SI ES ISOGRAMA
+    static boolean esIsograma(String palabra) {
+        // Pasamos todo a minúsculas para que "A" y "a" cuenten como la misma letra
+        String texto = palabra.toLowerCase();
+        // Recorremos cada letra y miramos si vuelve a aparecer más adelante
+        for (int i = 0; i < texto.length(); i++) {
+            char c = texto.charAt(i);
+            if (c == ' ' || c == '-') {
+                continue; // Saltamos espacios y guiones porque no cuentan como letras
+            }
+            // indexOf(c, i + 1) busca la letra a partir de la posición siguiente
+            if (texto.indexOf(c, i + 1) != -1) {
+                return false; // Ya sabemos que se repite, no hace falta seguir
+            }
+        }
+        return true;
+    }
+
+    // Método main o puerta de entrada
+    public static void main(String[] args) {
+
+        // Declaramos las palabras de prueba y lo que debería salir
+        String[] palabras = {"murciélago", "programa", "Centrifugado", "seis-uno", "Ana"};
+        boolean[] esperado = {true, false, true, false, false};
+        int fallos = 0;
+
+        // Comprobamos cada palabra
+        System.out.println("---ISOGRAMAS---");
+        for (int i = 0; i < palabras.length; i++) {
+            boolean resultado = esIsograma(palabras[i]);
+            System.out.println(palabras[i] + " -> " + (resultado ? "es isograma" : "no es isograma"));
+            if (resultado != esperado[i]) {
+                fallos++;
+            }
+        }
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
+    }
+}
