@@ -23,9 +23,11 @@ public class AgrupadorAnagramas {
     // 4.Métodos
     // MÉTODO DE LA CLAVE: "Roma" -> "amor", "Mora" -> "amor"
     static String clave(String palabra) {
-        // Normalizer separa la tilde de la letra y la expresión regular quita las tildes sueltas
-        String limpia = Normalizer.normalize(palabra.toLowerCase(), Normalizer.Form.NFD)
-                .replaceAll("\\p{M}", "");
+        // Normalizer separa la tilde de la letra y la expresión regular quita las tildes sueltas.
+        // La ñ también se separaría (n + virgulilla), así que la cambiamos por '#' antes y la recuperamos después
+        String limpia = Normalizer.normalize(palabra.toLowerCase().replace('ñ', '#'), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")
+                .replace('#', 'ñ');
         char[] letras = limpia.toCharArray();
         Arrays.sort(letras);
         return new String(letras);

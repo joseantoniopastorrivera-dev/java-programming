@@ -36,6 +36,7 @@ public class PruebaAnagramas {
 
         // Veredicto final: 3 grupos (amor x5, caso x3, árbol/labor) y 5 claves en total
         boolean ok = grandes.size() == 3 && grandes.get(0).size() == 5 && grupos.size() == 5;
+        ok = ok && !AgrupadorAnagramas.clave("año").equals(AgrupadorAnagramas.clave("ano")); // La ñ no es una n
         System.out.println(ok ? "\nTodas las pruebas correctas" : "\nHay fallos");
     }
 }
