@@ -40,6 +40,7 @@ public class PruebaLiga {
         jugar(liga, 4, "Real Java", "FC Cobol", 1, 0);
         jugar(liga, 4, "CD Python", "Real Java", -1, 0);
         jugar(liga, 4, "Real Java", "Atlético DAM", 0, 1); // La vuelta sí vale
+        jugar(liga, 4, "Atlético DAM", "UD Kotlin", 1, 1);  // Atlético DAM ya juega en la jornada 4
 
         // Real Java y Atlético DAM empatan a 6 puntos: decide la diferencia de goles.
         // CD Python y UD Kotlin empatan en puntos, diferencia y goles a favor: decide el nombre

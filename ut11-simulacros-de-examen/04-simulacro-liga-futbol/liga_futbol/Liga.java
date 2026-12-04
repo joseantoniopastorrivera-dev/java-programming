@@ -68,6 +68,11 @@ public class Liga {
             if (p.getLocal() == l && p.getVisitante() == v) { // Ida y vuelta sí; el mismo partido dos veces no
                 throw new PartidoException(local + " - " + visitante + " ya se jugó en la jornada " + p.getJornada());
             }
+            // Un equipo juega como mucho un partido por jornada
+            if (p.getJornada() == jornada && (p.juega(l) || p.juega(v))) {
+                String ocupado = p.juega(l) ? local : visitante;
+                throw new PartidoException(ocupado + " ya juega en la jornada " + jornada);
+            }
         }
         // Guardamos el partido y lo apuntamos en los dos equipos
         Partido p = new Partido(jornada, l, v, gl, gv);
