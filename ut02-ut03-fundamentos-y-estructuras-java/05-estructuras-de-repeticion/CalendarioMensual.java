@@ -103,5 +103,9 @@ public class CalendarioMensual {
         // Mostramos el resultado por pantalla
         System.out.println("\nComprobación 1900-2100 contra java.time: " + fallos + " fallos");
         System.out.println("¿1900 bisiesto? " + bisiesto(1900) + " | ¿2000? " + bisiesto(2000) + " | ¿2028? " + bisiesto(2028));
+        if (bisiesto(1900) || !bisiesto(2000) || !bisiesto(2028)) fallos++;
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }

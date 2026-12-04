@@ -99,5 +99,9 @@ public class MatrizEspiral {
             }
         }
         System.out.println("Comprobación de 64 tamaños (1x1 a 8x8): " + fallos + " fallos");
+        if (!Arrays.equals(recorrer(ejemplo), new int[] {1, 2, 3, 6, 9, 8, 7, 4, 5})) fallos++;
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }

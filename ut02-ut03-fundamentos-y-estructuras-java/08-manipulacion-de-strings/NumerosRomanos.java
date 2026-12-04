@@ -94,9 +94,16 @@ public class NumerosRomanos {
             try {
                 aNumero(m);
                 System.out.println("FALLO: \"" + m + "\" debería rechazarse");
+                fallos++;
             } catch (IllegalArgumentException e) {
                 System.out.println("Error: " + e.getMessage());
             }
         }
+
+        // Comprobamos dos ejemplos conocidos
+        if (!aRomano(1994).equals("MCMXCIV") || aNumero("mcmxcix") != 1999) fallos++;
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }

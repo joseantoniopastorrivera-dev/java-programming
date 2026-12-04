@@ -56,13 +56,24 @@ public class PruebaLog {
         System.out.println("IP con más de 15 errores: " + a.ipsConErrores(15));
         System.out.printf("Servido: %.1f KB%n", a.bytesTotales() / 1024.0);
         System.out.println("Hora punta: " + a.horaPunta() + ":00");
+        int fallos = 0;
+        if (a.validas() != 300 || a.descartadas() != 4) fallos++; // Las 4 líneas rotas que hemos añadido
+        int sumaCodigos = 0;
+        for (int n : a.porCodigo().values()) {
+            sumaCodigos += n;
+        }
+        if (sumaCodigos != a.validas()) fallos++; // Cada línea válida cuenta en un solo código
 
         // Probamos a parsear una línea suelta
         LineaLog ejemplo = LineaLog.parsear("192.168.1.10 [2026-11-30 10:15:02] \"GET /index.html\" 200 5120");
         System.out.println("\nLínea de ejemplo: " + ejemplo.getIp() + " " + ejemplo.getMetodo() + " "
                 + ejemplo.getRuta() + " -> " + ejemplo.getCodigo() + " a las " + ejemplo.getMomento().toLocalTime());
+        if (!ejemplo.getIp().equals("192.168.1.10") || !ejemplo.getRuta().equals("/index.html") || ejemplo.getCodigo() != 200) fallos++;
 
         // Borramos el fichero temporal
         Files.deleteIfExists(log);
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }

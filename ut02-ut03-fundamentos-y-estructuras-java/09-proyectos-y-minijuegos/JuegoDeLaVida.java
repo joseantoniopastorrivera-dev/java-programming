@@ -71,8 +71,12 @@ public class JuegoDeLaVida {
 
         // Planeador: avanza una casilla en diagonal cada 4 generaciones
         boolean[][] t = tablero(10, new int[][] {{0, 1}, {1, 2}, {2, 0}, {2, 1}, {2, 2}});
+        boolean[][] generacion4 = null;
         for (int g = 0; g <= 4; g++) {
             mostrar(t, g);
+            if (g == 4) {
+                generacion4 = t; // Guardamos la generación 4 antes de calcular la 5
+            }
             t = siguiente(t);
         }
 
@@ -83,5 +87,14 @@ public class JuegoDeLaVida {
         // deepEquals compara arrays de arrays por contenido (equals solo miraría la referencia)
         System.out.println("¿El parpadeador cambia en la generación 1? " + !Arrays.deepEquals(p0, p1));
         System.out.println("¿Vuelve a su forma en la generación 2? " + Arrays.deepEquals(p0, p2));
+
+        // Comprobamos que el planeador se ha movido una casilla abajo y otra a la derecha
+        int fallos = 0;
+        boolean[][] esperado = tablero(10, new int[][] {{1, 2}, {2, 3}, {3, 1}, {3, 2}, {3, 3}});
+        if (!Arrays.deepEquals(generacion4, esperado)) fallos++;
+        if (Arrays.deepEquals(p0, p1) || !Arrays.deepEquals(p0, p2)) fallos++;
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }
