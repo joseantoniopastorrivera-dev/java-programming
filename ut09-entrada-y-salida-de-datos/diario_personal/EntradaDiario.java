@@ -24,7 +24,8 @@ public class EntradaDiario {
 
     // 2.Constructor
     public EntradaDiario(LocalDate fecha, String texto) {
-        if (texto.contains("|") || texto.contains("\n")) { // Romperían el formato de una línea
+        // Romperían el formato de una línea (readAllLines también corta en \r)
+        if (texto.contains("|") || texto.contains("\n") || texto.contains("\r")) {
             throw new IllegalArgumentException("El texto no puede contener '|' ni saltos de línea");
         }
         this.fecha = fecha;
