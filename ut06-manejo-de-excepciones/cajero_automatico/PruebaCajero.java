@@ -93,5 +93,14 @@ public class PruebaCajero {
         } catch (CajeroException e) {
             System.out.println("FALLO: excepción inesperada " + e.getMessage());
         }
+
+        // Probamos que el constructor rechaza datos negativos
+        System.out.println("\n--- Datos negativos ---");
+        try {
+            new Cajero("1234", 1000, -1, 5, 10);
+            System.out.println("FALLO: ha aceptado billetes negativos");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 }

@@ -35,6 +35,10 @@ public class Cajero {
         if (!pin.matches("\\d{4}")) {
             throw new IllegalArgumentException("El PIN son 4 cifras");
         }
+        // Comprobamos que el saldo y los billetes no son negativos
+        if (saldo < 0 || de50 < 0 || de20 < 0 || de10 < 0) {
+            throw new IllegalArgumentException("El saldo y los billetes no pueden ser negativos");
+        }
         this.pinCorrecto = pin;
         this.saldo = saldo;
         this.disponibles = new int[] {de50, de20, de10};
