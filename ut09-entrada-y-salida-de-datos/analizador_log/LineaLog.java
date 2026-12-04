@@ -52,8 +52,8 @@ public class LineaLog {
         try {
             return new LineaLog(m.group(1), LocalDateTime.parse(m.group(2), FECHA), m.group(3), m.group(4),
                     Integer.parseInt(m.group(5)), Long.parseLong(m.group(6)));
-        } catch (DateTimeParseException e) {
-            return null; // El formato es correcto pero la fecha es imposible
+        } catch (DateTimeParseException | NumberFormatException e) {
+            return null; // El formato es correcto pero la fecha es imposible o los bytes no caben en un long
         }
     }
 

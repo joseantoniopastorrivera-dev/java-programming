@@ -31,6 +31,10 @@ public class Liga {
     // 2.Constructor
     // String... nombres: le pasamos todos los equipos que hagan falta
     public Liga(String... nombres) {
+        // Comprobamos que hay al menos dos equipos: con menos no se puede jugar ningún partido
+        if (nombres.length < 2) {
+            throw new IllegalArgumentException("Una liga necesita al menos 2 equipos");
+        }
         for (String n : nombres) {
             if (equipos.put(n, new Equipo(n)) != null) { // put devuelve el valor anterior si la clave ya existía
                 throw new IllegalArgumentException("Equipo repetido: " + n);
@@ -63,6 +67,11 @@ public class Liga {
         for (Partido p : partidos) {
             if (p.getLocal() == l && p.getVisitante() == v) { // Ida y vuelta sí; el mismo partido dos veces no
                 throw new PartidoException(local + " - " + visitante + " ya se jugó en la jornada " + p.getJornada());
+            }
+            // Un equipo juega como mucho un partido por jornada
+            if (p.getJornada() == jornada && (p.juega(l) || p.juega(v))) {
+                String ocupado = p.juega(l) ? local : visitante;
+                throw new PartidoException(ocupado + " ya juega en la jornada " + jornada);
             }
         }
         // Guardamos el partido y lo apuntamos en los dos equipos

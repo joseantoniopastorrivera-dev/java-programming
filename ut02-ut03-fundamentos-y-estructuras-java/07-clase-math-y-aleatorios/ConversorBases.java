@@ -48,7 +48,12 @@ public class ConversorBases {
             if (valor < 0 || valor >= base) { // La cifra no existe en esa base (por ejemplo un 2 en binario)
                 throw new IllegalArgumentException("'" + c + "' no es una cifra válida en base " + base);
             }
-            resultado = resultado * base + valor;
+            try {
+                // multiplyExact y addExact lanzan ArithmeticException si el resultado no cabe en un long
+                resultado = Math.addExact(Math.multiplyExact(resultado, base), valor);
+            } catch (ArithmeticException e) {
+                throw new IllegalArgumentException("\"" + texto + "\" es demasiado grande para un long");
+            }
         }
         return resultado;
     }
@@ -84,7 +89,7 @@ public class ConversorBases {
         System.out.println("\nPrueba con 1000 aleatorios: " + fallos + " fallos");
 
         // Probamos los errores
-        String[][] malos = {{"102", "2"}, {"G", "16"}, {"10", "40"}};
+        String[][] malos = {{"102", "2"}, {"G", "16"}, {"10", "40"}, {"ZZZZZZZZZZZZZZ", "36"}};
         for (String[] m : malos) {
             try {
                 desdeBase(m[0], Integer.parseInt(m[1]));

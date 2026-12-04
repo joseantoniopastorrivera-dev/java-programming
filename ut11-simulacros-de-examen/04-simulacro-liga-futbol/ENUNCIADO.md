@@ -9,7 +9,7 @@ criterios de desempate.
    contra. `registrar(golesFavor, golesContra)` actualiza todo (3 puntos por victoria y 1 por empate).
    `diferenciaGoles()`.
 2. `PartidoException` (comprobada): partido imposible (un equipo contra sí mismo, goles negativos,
-   equipo que no está en la liga o partido repetido).
+   equipo que no está en la liga, partido repetido o equipo que ya juega en esa jornada).
 3. `Partido`: jornada, local, visitante y goles de cada uno. `resultado()` da `"1"`, `"X"` o `"2"`.
 4. `Liga`:
    - `LinkedHashMap<String, Equipo>` y `List<Partido>`.

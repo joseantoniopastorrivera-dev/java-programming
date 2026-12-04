@@ -80,6 +80,12 @@ public class CalendarioMensual {
             anio = Integer.parseInt(args[1]);
         }
 
+        // Comprobamos que el mes y el año son válidos antes de usarlos como índice del array
+        if (mes < 1 || mes > 12 || anio < 1) {
+            System.out.println("Uso: java CalendarioMensual [mes (1-12) año (mayor que 0)]");
+            return;
+        }
+
         // Dibujamos los calendarios
         dibujar(mes, anio);
         System.out.println();

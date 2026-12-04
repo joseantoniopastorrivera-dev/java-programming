@@ -40,6 +40,7 @@ public class PruebaLiga {
         jugar(liga, 4, "Real Java", "FC Cobol", 1, 0);
         jugar(liga, 4, "CD Python", "Real Java", -1, 0);
         jugar(liga, 4, "Real Java", "Atlético DAM", 0, 1); // La vuelta sí vale
+        jugar(liga, 4, "Atlético DAM", "UD Kotlin", 1, 1);  // Atlético DAM ya juega en la jornada 4
 
         // Real Java y Atlético DAM empatan a 6 puntos: decide la diferencia de goles.
         // CD Python y UD Kotlin empatan en puntos, diferencia y goles a favor: decide el nombre
@@ -55,6 +56,14 @@ public class PruebaLiga {
         try {
             System.out.println("Partidos de UD Kotlin: " + liga.partidosDe("UD Kotlin").size());
         } catch (PartidoException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        // Probamos que no se puede crear una liga sin equipos
+        try {
+            new Liga();
+            System.out.println("FALLO: ha creado una liga vacía");
+        } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }

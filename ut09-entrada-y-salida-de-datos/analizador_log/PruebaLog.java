@@ -44,6 +44,8 @@ public class PruebaLog {
             out.newLine();
             out.write("999 [2026-11-30 10:00:00] \"GET /\" 200 10");          // IP mal
             out.newLine();
+            out.write("10.0.0.5 [2026-11-30 10:00:00] \"GET /\" 200 99999999999999999999"); // Bytes que no caben en un long
+            out.newLine();
         }
 
         // Analizamos el log y mostramos los informes
