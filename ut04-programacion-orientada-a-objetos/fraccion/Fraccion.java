@@ -23,7 +23,7 @@ public final class Fraccion implements Comparable<Fraccion> {
             numerador = -numerador;
             denominador = -denominador;
         }
-        int m = mcd(Math.abs(numerador), denominador); // Usamos abs porque el mcd se calcula con positivos
+        int m = (int) mcd(Math.abs(numerador), denominador); // Usamos abs porque el mcd se calcula con positivos
         this.num = numerador / m;                       // La guardamos ya simplificada
         this.den = denominador / m;
     }
@@ -36,18 +36,25 @@ public final class Fraccion implements Comparable<Fraccion> {
     // 3.Métodos
     // MÉTODO DEL MCD
     // Algoritmo de Euclides: mcd(a, b) = mcd(b, a % b) hasta que b sea 0
-    private static int mcd(int a, int b) {
+    private static long mcd(long a, long b) {
         while (b != 0) {
-            int resto = a % b;
+            long resto = a % b;
             a = b;
             b = resto;
         }
         return a == 0 ? 1 : a; // mcd(0, n) sería n; si todo es 0 devolvemos 1 para no dividir entre 0
     }
 
-    // Sumamos: a/b + c/d = (a·d + c·b) / (b·d). El constructor ya simplifica el resultado
+    // Creamos la fracción a partir de un resultado en long: simplificamos antes de volver a int.
+    // Si ni simplificada cabe en int, toIntExact lanza ArithmeticException en vez de dar un resultado falso
+    private static Fraccion desdeLong(long numerador, long denominador) {
+        long m = mcd(Math.abs(numerador), denominador);
+        return new Fraccion(Math.toIntExact(numerador / m), Math.toIntExact(denominador / m));
+    }
+
+    // Sumamos: a/b + c/d = (a·d + c·b) / (b·d). Usamos long para que los productos no desborden int
     public Fraccion sumar(Fraccion o) {
-        return new Fraccion(num * o.den + o.num * den, den * o.den);
+        return desdeLong((long) num * o.den + (long) o.num * den, (long) den * o.den);
     }
 
     // Restar es sumar el opuesto
@@ -57,7 +64,7 @@ public final class Fraccion implements Comparable<Fraccion> {
 
     // Multiplicamos numeradores y denominadores
     public Fraccion multiplicar(Fraccion o) {
-        return new Fraccion(num * o.num, den * o.den);
+        return desdeLong((long) num * o.num, (long) den * o.den);
     }
 
     // Dividir es multiplicar por la inversa
