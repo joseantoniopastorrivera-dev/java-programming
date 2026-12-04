@@ -71,6 +71,10 @@ public class Vector2D {
 
     // MÉTODO DEL ÁNGULO: cos(α) = (u·v) / (|u|·|v|)
     public double anguloCon(Vector2D o) {
+        if (longitud() == 0 || o.longitud() == 0) {
+            // Dividiríamos entre 0 y saldría NaN
+            throw new ArithmeticException("El vector cero no forma ángulo con ningún otro");
+        }
         double coseno = productoEscalar(o) / (longitud() * o.longitud());
         // Limitamos a [-1, 1] porque los redondeos pueden dar 1.0000000002 y acos daría NaN
         coseno = Math.max(-1, Math.min(1, coseno));

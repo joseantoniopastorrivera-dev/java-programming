@@ -16,6 +16,10 @@ public class Producto {
 
     // 2.Constructor
     public Producto(String nombre, int precio, int unidades) {
+        // La moneda más pequeña es de 5 céntimos: con otro precio no se podría dar el cambio exacto
+        if (precio <= 0 || precio % 5 != 0) {
+            throw new IllegalArgumentException("El precio debe ser positivo y múltiplo de 5 céntimos: " + precio);
+        }
         this.nombre = nombre;
         this.precio = precio;
         this.unidades = unidades;

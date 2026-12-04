@@ -57,6 +57,10 @@ public class Fecha {
 
     // MÉTODO DEL DÍA SIGUIENTE
     public Fecha siguiente() {
+        if (dia == 31 && mes == 12 && anio == 2100) {
+            // El constructor no admite el año 2101: avisamos con un mensaje claro
+            throw new IllegalStateException("31/12/2100 es la última fecha admitida");
+        }
         if (dia < diasDelMes(mes, anio)) {
             return new Fecha(dia + 1, mes, anio);
         } else if (mes < 12) {

@@ -25,6 +25,10 @@ public class Termostato {
 
     public Termostato(double objetivo, double margen) {
         this.objetivo = validar(objetivo); // Validamos con un método estático (llamar a un setter desde el constructor da aviso)
+        if (margen < 0) {
+            // Con margen negativo, objetivo - margen > objetivo + margen y el termostato nunca esperaría
+            throw new IllegalArgumentException("El margen no puede ser negativo: " + margen);
+        }
         this.margen = margen;
         this.actual = objetivo;
     }
