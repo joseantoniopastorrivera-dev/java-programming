@@ -54,7 +54,7 @@ public class Hora {
     // MÉTODO PARA SUMAR SEGUNDOS (admite negativos y varios días)
     // Usamos Math.floorMod en vez de %: con negativos, -1 % 86400 da -1, pero floorMod da 86399
     public void sumarSegundos(int cantidad) {
-        segundos = Math.floorMod(segundos + cantidad, SEGUNDOS_DIA);
+        segundos = (int) Math.floorMod((long) segundos + cantidad, SEGUNDOS_DIA); // long: la suma no desborda int
     }
 
     // Devolvemos los segundos que han pasado desde medianoche
