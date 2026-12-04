@@ -50,9 +50,11 @@ public class Palindromos {
     }
 
     // MÉTODO DEL PALÍNDROMO MÁS LARGO
-    // "Expandimos desde el centro" probando cada posición
+    // "Expandimos desde el centro" probando cada posición. Aquí los espacios y las tildes sí cuentan
     static String palindromoMasLargo(String texto) {
-        String s = texto.toLowerCase();
+        // Recorremos el propio texto: toLowerCase() puede cambiar la longitud ("İ" pasa a 2 caracteres)
+        // y los índices ya no servirían para el substring del final
+        String s = texto;
         int mejorIni = 0;
         int mejorLong = 0;
         for (int centro = 0; centro < s.length(); centro++) {
@@ -60,7 +62,7 @@ public class Palindromos {
             for (int par = 0; par <= 1; par++) {
                 int izq = centro;
                 int der = centro + par;
-                while (izq >= 0 && der < s.length() && s.charAt(izq) == s.charAt(der)) {
+                while (izq >= 0 && der < s.length() && Character.toLowerCase(s.charAt(izq)) == Character.toLowerCase(s.charAt(der))) {
                     izq--; // Mientras coincidan los extremos, nos abrimos hacia fuera
                     der++;
                 }
