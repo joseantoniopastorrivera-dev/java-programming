@@ -77,5 +77,21 @@ public class PruebaCajero {
         pin(otro, "2222");
         pin(otro, "3333"); // Tercer fallo: bloqueada
         pin(otro, "4321"); // Ni con el bueno
+
+        // Probamos que bloquear la tarjeta con la sesión abierta impide seguir sacando dinero
+        System.out.println("\n--- Bloqueo con la sesión abierta ---");
+        Cajero abierto = new Cajero("2468", 500, 5, 5, 5);
+        pin(abierto, "2468");
+        pin(abierto, "1111");
+        pin(abierto, "2222");
+        pin(abierto, "3333"); // Tercer fallo: bloqueada
+        try {
+            abierto.retirar(50);
+            System.out.println("FALLO: ha dejado sacar dinero con la tarjeta bloqueada");
+        } catch (IllegalStateException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (CajeroException e) {
+            System.out.println("FALLO: excepción inesperada " + e.getMessage());
+        }
     }
 }

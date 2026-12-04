@@ -49,6 +49,7 @@ public class Cajero {
         }
         if (!pinCorrecto.equals(pin)) {
             fallos++;
+            sesionAbierta = false; // Un PIN incorrecto cierra la sesión: si se bloquea, ya no se puede operar
             // Al tercer fallo bloqueamos la tarjeta
             if (fallos >= MAX_INTENTOS) {
                 bloqueada = true;
