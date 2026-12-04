@@ -7,10 +7,28 @@
 //Nombre de la clase
 public class Isograma {
 
+    // MÉTODO QUE QUITA LA TILDE (igual que en Pangrama: "é" y "e" son la misma letra)
+    static char sinTilde(char c) {
+        switch (c) {
+            case 'á': return 'a';
+            case 'é': return 'e';
+            case 'í': return 'i';
+            case 'ó': return 'o';
+            case 'ú': case 'ü': return 'u';
+            default: return c;
+        }
+    }
+
     // MÉTODO QUE COMPRUEBA SI ES ISOGRAMA
     static boolean esIsograma(String palabra) {
         // Pasamos todo a minúsculas para que "A" y "a" cuenten como la misma letra
         String texto = palabra.toLowerCase();
+        // Quitamos las tildes para que "Pelé" cuente la e dos veces
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < texto.length(); i++) {
+            sb.append(sinTilde(texto.charAt(i)));
+        }
+        texto = sb.toString();
         // Recorremos cada letra y miramos si vuelve a aparecer más adelante
         for (int i = 0; i < texto.length(); i++) {
             char c = texto.charAt(i);
@@ -29,8 +47,8 @@ public class Isograma {
     public static void main(String[] args) {
 
         // Declaramos las palabras de prueba y lo que debería salir
-        String[] palabras = {"murciélago", "programa", "Centrifugado", "seis-uno", "Ana"};
-        boolean[] esperado = {true, false, true, false, false};
+        String[] palabras = {"murciélago", "programa", "Centrifugado", "seis-uno", "Ana", "Pelé"};
+        boolean[] esperado = {true, false, true, false, false, false};
         int fallos = 0;
 
         // Comprobamos cada palabra

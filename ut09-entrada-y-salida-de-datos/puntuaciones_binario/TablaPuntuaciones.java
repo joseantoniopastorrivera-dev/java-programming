@@ -75,16 +75,24 @@ public class TablaPuntuaciones {
     // MÉTODO CARGAR: hay que leer en el mismo orden y con los mismos tipos que al escribir
     public void cargar(File f) throws IOException {
         try (DataInputStream in = new DataInputStream(new BufferedInputStream(new FileInputStream(f)))) {
-            cantidad = in.readInt();
-            if (cantidad < 0 || cantidad > MAX) {
-                cantidad = 0; // Dejamos la tabla vacía y avisamos: el fichero no es una tabla válida
+            int n = in.readInt();
+            if (n < 0 || n > MAX) {
                 throw new IOException("Fichero dañado: cantidad fuera de rango");
             }
-            for (int i = 0; i < cantidad; i++) {
-                jugadores[i] = in.readUTF();
-                puntos[i] = in.readInt();
-                fechas[i] = in.readLong();
+            // Leemos en arrays nuevos: si el fichero se corta a mitad, la tabla actual no cambia
+            String[] nuevosJugadores = new String[MAX];
+            int[] nuevosPuntos = new int[MAX];
+            long[] nuevasFechas = new long[MAX];
+            for (int i = 0; i < n; i++) {
+                nuevosJugadores[i] = in.readUTF();
+                nuevosPuntos[i] = in.readInt();
+                nuevasFechas[i] = in.readLong();
             }
+            // Solo si todo se ha leído bien, copiamos a la tabla
+            System.arraycopy(nuevosJugadores, 0, jugadores, 0, n);
+            System.arraycopy(nuevosPuntos, 0, puntos, 0, n);
+            System.arraycopy(nuevasFechas, 0, fechas, 0, n);
+            cantidad = n;
         }
     }
 

@@ -16,7 +16,7 @@ public class NotificadorSms implements Notificador {
     @Override
     public boolean enviar(String destino, String mensaje) {
         // matches comprueba el texto completo con una expresión regular: [67] y luego 8 dígitos
-        if (!destino.matches("[67][0-9]{8}")) {
+        if (destino == null || !destino.matches("[67][0-9]{8}")) { // Sin el null, matches lanzaría NullPointerException
             return false;
         }
         String texto = mensaje.length() > LIMITE ? mensaje.substring(0, LIMITE) : mensaje;

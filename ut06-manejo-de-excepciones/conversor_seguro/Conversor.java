@@ -23,6 +23,10 @@ public class Conversor {
 
     // MÉTODO A DECIMAL QUE ADMITE COMA
     public static double aDecimal(String texto) {
+        if (texto == null) {
+            // Misma excepción que con un texto no numérico, en vez de NullPointerException
+            throw new NumberFormatException("null no es un número decimal");
+        }
         try {
             return Double.parseDouble(texto.trim().replace(',', '.'));
         } catch (NumberFormatException e) {

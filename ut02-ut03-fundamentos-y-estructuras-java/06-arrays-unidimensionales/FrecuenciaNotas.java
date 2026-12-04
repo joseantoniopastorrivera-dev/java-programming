@@ -30,7 +30,6 @@ public class FrecuenciaNotas {
         System.out.println("---HISTOGRAMA DE NOTAS---");
         int moda = 0;
         int aprobados = 0;
-        int total = 0;
         for (int nota = 0; nota <= 10; nota++) {
             String barra = "";
             for (int k = 0; k < contador[nota]; k++) {
@@ -43,12 +42,23 @@ public class FrecuenciaNotas {
             if (nota >= 5) {
                 aprobados += contador[nota];
             }
-            total += contador[nota];
         }
         System.out.println("Moda: " + moda + " (" + contador[moda] + " veces)");
         System.out.printf("Aprobados: %d de %d (%.1f %%)%n", aprobados, notas.length, aprobados * 100.0 / notas.length);
 
-        // Veredicto final: la suma de los contadores tiene que ser el número de notas
-        System.out.println(total == notas.length ? "Todas las pruebas correctas" : "Hay fallos");
+        // Veredicto final: contamos cada nota otra vez, comparando valor a valor, y debe coincidir con su contador
+        int fallos = 0;
+        for (int nota = 0; nota <= 10; nota++) {
+            int veces = 0;
+            for (int n : notas) {
+                if (n == nota) {
+                    veces++;
+                }
+            }
+            if (veces != contador[nota]) {
+                fallos++;
+            }
+        }
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }

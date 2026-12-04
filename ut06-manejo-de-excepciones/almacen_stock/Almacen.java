@@ -19,6 +19,10 @@ public class Almacen {
         if (producto < 0 || producto >= nombres.length) {
             throw new IndexOutOfBoundsException("No existe el producto " + producto);
         }
+        if (cantidad <= 0) {
+            // Sin esto, retirar(p, -50) sumaría 50 unidades
+            throw new IllegalArgumentException("La cantidad debe ser positiva: " + cantidad);
+        }
         if (cantidad > unidades[producto]) {
             throw new StockInsuficienteException(nombres[producto], cantidad, unidades[producto]);
         }
