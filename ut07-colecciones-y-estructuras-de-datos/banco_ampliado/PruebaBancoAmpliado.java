@@ -49,6 +49,16 @@ public class PruebaBancoAmpliado {
         } catch (IllegalArgumentException e) { // No comprobada: la capturamos porque queremos verla
             System.out.println("Error: " + e.getMessage());
         }
+        try {
+            cc.ingresar(Double.NaN); // NaN no es mayor ni menor que 0: hay que comprobarlo aparte
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        try {
+            new CuentaCorriente("ES04", "Luis", 100, -50); // Descubierto negativo
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
 
         System.out.println("\n--- 5. Retirada en un plazo fijo ---");
         try {
