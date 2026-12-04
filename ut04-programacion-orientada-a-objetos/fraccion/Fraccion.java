@@ -84,7 +84,7 @@ public final class Fraccion implements Comparable<Fraccion> {
 
     // MÉTODO PARSE: leemos "3/4", " -2 / 5 " o "7"
     public static Fraccion parse(String texto) {
-        String[] partes = texto.split("/");
+        String[] partes = texto.split("/", -1); // -1: conservamos las partes vacías, así "3/" no se lee como 3
         try {
             if (partes.length == 1) {
                 return new Fraccion(Integer.parseInt(partes[0].trim()));
