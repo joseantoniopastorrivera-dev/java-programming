@@ -31,6 +31,10 @@ public class Liga {
     // 2.Constructor
     // String... nombres: le pasamos todos los equipos que hagan falta
     public Liga(String... nombres) {
+        // Comprobamos que hay al menos dos equipos: con menos no se puede jugar ningún partido
+        if (nombres.length < 2) {
+            throw new IllegalArgumentException("Una liga necesita al menos 2 equipos");
+        }
         for (String n : nombres) {
             if (equipos.put(n, new Equipo(n)) != null) { // put devuelve el valor anterior si la clave ya existía
                 throw new IllegalArgumentException("Equipo repetido: " + n);

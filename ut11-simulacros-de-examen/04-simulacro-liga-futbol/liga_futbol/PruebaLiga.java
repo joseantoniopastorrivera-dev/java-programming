@@ -57,5 +57,13 @@ public class PruebaLiga {
         } catch (PartidoException e) {
             System.out.println("Error: " + e.getMessage());
         }
+
+        // Probamos que no se puede crear una liga sin equipos
+        try {
+            new Liga();
+            System.out.println("FALLO: ha creado una liga vacía");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 }
