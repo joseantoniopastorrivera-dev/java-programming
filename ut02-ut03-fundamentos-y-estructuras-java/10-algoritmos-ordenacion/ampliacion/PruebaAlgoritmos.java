@@ -53,6 +53,18 @@ public class PruebaAlgoritmos {
         System.out.println("ShellSort: " + ShellSort.comparaciones);
         System.out.println("Burbuja (n·(n-1)/2): " + (10000L * 9999 / 2)); // La L hace que el cálculo sea en long
 
+        // Casos extremos de QuickSort: ya ordenado y todos iguales (antes daban StackOverflowError)
+        int[] ordenado = new int[20000];
+        int[] iguales = new int[20000]; // Un array de int nuevo ya vale 0 en todas sus posiciones
+        for (int i = 0; i < ordenado.length; i++) {
+            ordenado[i] = i;
+        }
+        int[] esperadoOrdenado = ordenado.clone();
+        QuickSort.ordenar(ordenado);
+        QuickSort.ordenar(iguales);
+        System.out.println("QuickSort con 20000 ya ordenados y 20000 iguales: "
+                + (Arrays.equals(ordenado, esperadoOrdenado) && Arrays.equals(iguales, new int[20000]) ? "correcto" : "incorrecto"));
+
         // PRUEBA 3: buscamos en el array ya ordenado
         System.out.println("\n--- Búsqueda en el array ordenado ---");
         int[] v = copia1; // Ya está ordenado
