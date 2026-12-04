@@ -68,7 +68,7 @@ public class Agenda {
                 resultado.add(c);
             }
         }
-        resultado.sort(Comparator.comparing(Contacto::getNombre));
+        resultado.sort(Comparator.comparing(Contacto::getNombre, String.CASE_INSENSITIVE_ORDER)); // Igual que por prefijo
         return resultado;
     }
 

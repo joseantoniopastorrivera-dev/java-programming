@@ -7,7 +7,8 @@ que solo funciona sobre un array ordenado.
 ## Enunciado
 
 1. `QuickSort.ordenar(int[] v)`: ordenación rápida con partición de Lomuto (el pivote es el
-   último elemento). Cuenta las comparaciones que hace.
+   elemento central, que se pasa al final antes de partir). Cuenta las comparaciones que hace.
+   No debe desbordar la pila con un array ya ordenado o con todos los valores iguales.
 2. `ShellSort.ordenar(int[] v)`: inserción con saltos que se reducen a la mitad. También
    cuenta comparaciones.
 3. `BusquedaBinaria`:
@@ -18,6 +19,7 @@ que solo funciona sobre un array ordenado.
    - Comprueba con 1.000 arrays aleatorios (semilla fija) que los dos métodos ordenan igual que
      `Arrays.sort`.
    - Compara cuántas comparaciones hace cada uno con 10.000 elementos.
+   - Ordena con QuickSort 20.000 elementos ya ordenados y 20.000 iguales.
    - Busca valores que están y que no están, y muestra los pasos de la binaria frente a la lineal.
 
 ## Compilar y ejecutar

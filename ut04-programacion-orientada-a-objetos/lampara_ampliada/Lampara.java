@@ -54,14 +54,23 @@ public class Lampara {
 
     // Subimos la intensidad. Math.min evita pasarse de 100, y si estaba apagada, subir la enciende
     public void subir(int puntos) {
+        comprobarPuntos(puntos);
         intensidad = Math.min(MAX, intensidad + puntos);
         encendida = intensidad > MIN;
     }
 
     // Bajamos la intensidad. Math.max evita bajar de 0, y si llega a 0 se queda apagada
     public void bajar(int puntos) {
+        comprobarPuntos(puntos);
         intensidad = Math.max(MIN, intensidad - puntos);
         encendida = intensidad > MIN;
+    }
+
+    // Con puntos negativos, subir bajaría de 0 y bajar pasaría de 100: los rechazamos
+    private void comprobarPuntos(int puntos) {
+        if (puntos < 0) {
+            throw new IllegalArgumentException("Los puntos no pueden ser negativos: " + puntos);
+        }
     }
 
     // El modo trae su intensidad; al aplicar un modo encendemos la lámpara

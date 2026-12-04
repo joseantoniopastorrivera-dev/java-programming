@@ -23,6 +23,9 @@ public abstract class Cuenta {
     // 2.Constructor
     // Constructor común: lo llaman las hijas con super(...)
     public Cuenta(String numero, String titular, double saldoInicial) {
+        if (!Double.isFinite(saldoInicial) || saldoInicial < 0) { // isFinite descarta NaN e infinito
+            throw new IllegalArgumentException("El saldo inicial no puede ser negativo: " + saldoInicial);
+        }
         this.numero = numero;           // this distingue el atributo del parámetro
         this.titular = titular;
         this.saldo = saldoInicial;
@@ -32,7 +35,9 @@ public abstract class Cuenta {
     // 3.Métodos
     // MÉTODO PARA INGRESAR: solo cantidades positivas
     public void ingresar(double cantidad) {
-        if (cantidad <= 0) { // Ingresar 0 o un negativo no tiene sentido
+        // Ingresar 0 o un negativo no tiene sentido. Con NaN, "cantidad <= 0" es false y
+        // el saldo quedaría en NaN para siempre: por eso comprobamos antes isFinite
+        if (!Double.isFinite(cantidad) || cantidad <= 0) {
             // IllegalArgumentException es no comprobada: indica un error de quien llama
             throw new IllegalArgumentException("La cantidad a ingresar debe ser positiva");
         }
@@ -42,7 +47,7 @@ public abstract class Cuenta {
 
     // MÉTODO PARA RETIRAR: "throws" avisa de que puede lanzar la excepción comprobada
     public void retirar(double cantidad) throws SaldoInsuficienteException {
-        if (cantidad <= 0) { // Misma validación que en ingresar
+        if (!Double.isFinite(cantidad) || cantidad <= 0) { // Misma validación que en ingresar
             throw new IllegalArgumentException("La cantidad a retirar debe ser positiva");
         }
         if (cantidad > getDisponible()) { // Comparamos con lo disponible, no con el saldo:

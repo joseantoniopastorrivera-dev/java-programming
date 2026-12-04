@@ -17,6 +17,9 @@ public class CuentaCorriente extends Cuenta {
     // 2.Constructor
     public CuentaCorriente(String numero, String titular, double saldoInicial, double limiteDescubierto) {
         super(numero, titular, saldoInicial);       // Primero construimos la parte de Cuenta
+        if (!Double.isFinite(limiteDescubierto) || limiteDescubierto < 0) { // Negativo restaría al disponible
+            throw new IllegalArgumentException("El descubierto no puede ser negativo: " + limiteDescubierto);
+        }
         this.limiteDescubierto = limiteDescubierto; // Después, lo propio de la hija
     }
 

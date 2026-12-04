@@ -22,6 +22,9 @@ public class Producto {
 
     // 2.Constructor
     public Producto(String codigo, String nombre, double precio, int unidades) {
+        if (codigo.contains(SEPARADOR)) { // Un ; dentro del código también rompería las columnas
+            throw new IllegalArgumentException("El código no puede contener '" + SEPARADOR + "'");
+        }
         if (nombre.contains(SEPARADOR)) { // Un ; dentro del nombre rompería las columnas
             throw new IllegalArgumentException("El nombre no puede contener '" + SEPARADOR + "'");
         }
