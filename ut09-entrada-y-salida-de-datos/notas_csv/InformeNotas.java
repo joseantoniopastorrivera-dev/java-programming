@@ -58,7 +58,7 @@ public class InformeNotas {
     // Convierte una nota con coma decimal y comprueba que está entre 0 y 10
     private static double nota(String texto) {
         double n = Double.parseDouble(texto.trim().replace(',', '.'));
-        if (n < 0 || n > 10) {
+        if (Double.isNaN(n) || n < 0 || n > 10) { // "NaN" se convierte sin error y no es < 0 ni > 10
             throw new IllegalArgumentException("nota fuera de rango " + n);
         }
         return n;
