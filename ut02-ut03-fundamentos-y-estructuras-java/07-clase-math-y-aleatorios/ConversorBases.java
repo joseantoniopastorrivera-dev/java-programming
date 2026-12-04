@@ -93,9 +93,16 @@ public class ConversorBases {
         for (String[] m : malos) {
             try {
                 desdeBase(m[0], Integer.parseInt(m[1]));
+                fallos++; // Si llegamos aquí, no ha lanzado el error que esperábamos
             } catch (IllegalArgumentException e) {
                 System.out.println("Error: " + e.getMessage());
             }
         }
+
+        // Comprobamos los ejemplos con resultados conocidos
+        if (!aBase(255, 2).equals("11111111") || !aBase(255, 16).equals("FF") || desdeBase("ZZ", 36) != 1295) fallos++;
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }

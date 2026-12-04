@@ -106,5 +106,15 @@ public class CribaEratostenes {
         for (int x : numeros) {
             System.out.println(x + " = " + factorizar(x));
         }
+
+        // Comprobamos los resultados conocidos (los tiempos no, porque cambian en cada ejecución)
+        int fallos = 0;
+        if (cuenta != 9592 || cuenta2 != cuenta) fallos++; // Hay 9592 primos hasta 100.000
+        if (!primeros.toString().trim().equals("2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71")) fallos++;
+        if (!gemelos.toString().trim().equals("(3,5) (5,7) (11,13) (17,19) (29,31) (41,43) (59,61) (71,73)")) fallos++;
+        if (!factorizar(360).equals("2 × 2 × 2 × 3 × 3 × 5") || !factorizar(97).equals("97")) fallos++;
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }

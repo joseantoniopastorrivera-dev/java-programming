@@ -69,8 +69,14 @@ public class Anagramas {
             {"Caña", "acá ñ"},            // La ñ cuenta como letra propia
             {"Año", "ano"},               // Ñ y N son letras distintas
         };
+        // Resultado esperado de cada pareja, en el mismo orden
+        boolean[] esperados = {true, true, false, true, true, false};
+        int fallos = 0;
+
         // Comprobamos cada pareja de las dos formas
-        for (String[] p : pares) {
+        for (int i = 0; i < pares.length; i++) {
+            String[] p = pares[i];
+            if (anagramaOrdenando(p[0], p[1]) != esperados[i] || anagramaContando(p[0], p[1]) != esperados[i]) fallos++;
             System.out.printf("%-10s / %-10s -> ordenando: %-5b contando: %b%n",
                     p[0], p[1], anagramaOrdenando(p[0], p[1]), anagramaContando(p[0], p[1]));
         }
@@ -87,5 +93,9 @@ public class Anagramas {
         for (List<String> g : grupos.values()) {
             System.out.println("  " + g);
         }
+        if (!grupos.values().toString().equals("[[rata, tara, arta], [saco, cosa, caso, ocas], [mar, ram], [luz]]")) fallos++;
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }
