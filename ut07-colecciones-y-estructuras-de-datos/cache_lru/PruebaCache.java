@@ -31,6 +31,7 @@ public class PruebaCache {
 
     // Método main o puerta de entrada
     public static void main(String[] args) {
+        int fallos = 0;
 
         // Probamos el orden de expulsión con capacidad 3
         System.out.println("--- Orden de expulsión (capacidad 3) ---");
@@ -43,9 +44,11 @@ public class PruebaCache {
         System.out.println("Tras leer a:        " + c.keySet());
         c.put("d", 4);    // Se llena: sale la menos usada, que ahora es "b"
         System.out.println("Tras meter d:       " + c.keySet());
+        if (!c.keySet().toString().equals("[c, a, d]")) fallos++; // keySet sale de la menos usada a la más reciente
         System.out.println("¿Sigue b? " + c.containsKey("b") + " | ¿Sigue a? " + c.containsKey("a"));
         c.obtener("x");
         System.out.println("Aciertos: " + c.getAciertos() + " | fallos: " + c.getFallos());
+        if (c.getAciertos() != 1 || c.getFallos() != 1) fallos++;
 
         // Comparamos Fibonacci con y sin caché
         System.out.println("\n--- Memoización de Fibonacci ---");
@@ -59,5 +62,12 @@ public class PruebaCache {
         System.out.printf("Sin caché: %.1f ms | con caché: %.3f ms%n", tLento / 1e6, tRapido / 1e6);
         System.out.println("fib(90) con caché = " + fibRapido(90)); // Sin caché tardaría años
         System.out.println("Entradas en la caché: " + memo.size() + " (máximo 100)");
+
+        // Comprobamos los resultados (los tiempos no, porque cambian en cada ejecución)
+        if (lento != 9227465 || rapido != lento) fallos++;
+        if (fibRapido(90) != 2880067194370816120L || memo.size() > 100) fallos++;
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }

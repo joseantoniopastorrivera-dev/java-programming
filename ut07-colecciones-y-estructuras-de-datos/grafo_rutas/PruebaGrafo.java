@@ -11,6 +11,7 @@ public class PruebaGrafo {
 
     // Método main o puerta de entrada
     public static void main(String[] args) {
+        int fallos = 0;
 
         // Creamos el grafo con conexiones simplificadas de ejemplo (no son las carreteras reales)
         Grafo g = new Grafo();
@@ -32,23 +33,34 @@ public class PruebaGrafo {
         System.out.println("Madrid  -> Madrid:   " + g.caminoMasCorto("Madrid", "Madrid"));
         System.out.println("Madrid  -> Palma:    " + g.caminoMasCorto("Madrid", "Palma") + " (no hay camino)");
         System.out.println("Alcanzables desde Palma: " + g.alcanzables("Palma"));
+        if (!g.vecinas("Madrid").toString().equals("[Guadalajara, Segovia, Toledo]")) fallos++;
+        if (g.caminoMasCorto("Sevilla", "Oviedo").size() != 9) fallos++; // 9 ciudades: 8 tramos
+        if (!g.caminoMasCorto("Toledo", "Barcelona").toString().equals("[Toledo, Madrid, Guadalajara, Zaragoza, Barcelona]")) fallos++;
+        if (g.caminoMasCorto("Madrid", "Madrid").size() != 1 || !g.caminoMasCorto("Madrid", "Palma").isEmpty()) fallos++;
+        if (g.alcanzables("Palma").size() != 3) fallos++;
 
         // Mostramos las zonas conectadas
         System.out.println("\nZonas conectadas:");
         for (java.util.Set<String> zona : g.componentes()) {
             System.out.println("  " + zona.size() + " ciudades: " + zona);
         }
+        if (g.componentes().size() != 2) fallos++;
 
         // Probamos los errores
         try {
             g.caminoMasCorto("Madrid", "Lisboa");
+            fallos++; // Si llegamos aquí, no ha lanzado el error que esperábamos
         } catch (IllegalArgumentException e) {
             System.out.println("\nError: " + e.getMessage());
         }
         try {
             g.anadirConexion("Madrid", "Madrid");
+            fallos++;
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }

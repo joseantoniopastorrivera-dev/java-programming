@@ -31,16 +31,19 @@ public class PruebaConjuntos {
         System.out.println("Solo uno de los dos: " + Conjuntos.diferenciaSimetrica(ana, luis));
         System.out.println("Entre los dos:   " + Conjuntos.union(ana, luis));
         System.out.println("¿Los originales siguen igual? " + (ana.equals(copiaAna) && luis.equals(copiaLuis)));
+        int fallos = 0;
+        if (!Conjuntos.interseccion(ana, luis).toString().equals("[Inglés, Programación]")) fallos++;
+        if (Conjuntos.union(ana, luis).size() != 6 || !ana.equals(copiaAna) || !luis.equals(copiaLuis)) fallos++;
 
         // Vemos quién no ha entregado
         Set<String> clase = new HashSet<>(Arrays.asList("Ana", "Luis", "Marta", "Pedro", "Eva"));
         Set<String> entregas = new HashSet<>(Arrays.asList("Luis", "Eva", "Ana"));
         System.out.println("\nSin entregar: " + Conjuntos.diferencia(clase, entregas));
         System.out.println("¿Entregas es subconjunto de clase? " + Conjuntos.esSubconjunto(entregas, clase));
+        if (!Conjuntos.diferencia(clase, entregas).toString().equals("[Marta, Pedro]") || !Conjuntos.esSubconjunto(entregas, clase)) fallos++;
 
         // Comprobamos las propiedades con conjuntos aleatorios de números
         Random r = new Random(2026);
-        int fallos = 0;
         for (int prueba = 0; prueba < 500; prueba++) {
             // Creamos dos conjuntos al azar
             Set<Integer> a = new HashSet<>();
@@ -59,5 +62,8 @@ public class PruebaConjuntos {
             }
         }
         System.out.println("\nPropiedades en 500 pares aleatorios: " + fallos + " fallos");
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }
