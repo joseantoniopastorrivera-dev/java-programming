@@ -17,7 +17,8 @@ public class PruebaZoo {
         zoo.anadir(new Aguila("Real", 6));
         zoo.anadir(new Pinguino("Pingu", 3));
         zoo.anadir(new Pato("Donald", 2));
-        zoo.anadir(new Leon("Simba", 8));
+        Animal simba = new Leon("Simba", 8); // Guardamos la referencia para usarlo después
+        zoo.anadir(simba);
         zoo.anadir(new Pato("Lucas", 4));
 
         // Cada uno hace su sonido
@@ -41,7 +42,6 @@ public class PruebaZoo {
 
         // Probamos la comida
         System.out.println("\n--- Comida ---");
-        Animal simba = zoo.hambrientos().get(3); // En este momento todos tienen hambre
         simba.comer(2000);
         System.out.println(simba + " ha comido " + simba.getComidoHoy() + " g de " + simba.racionDiaria());
         System.out.println("Con hambre: " + zoo.hambrientos());
