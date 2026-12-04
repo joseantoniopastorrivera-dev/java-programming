@@ -13,6 +13,10 @@ public class CifradoVigenere {
         StringBuilder sb = new StringBuilder();
         String t = texto.toUpperCase();
         String k = clave.toUpperCase();
+        // Una clave vacía daría % 0 y una con otros signos, desplazamientos fuera de 0-25
+        if (!k.matches("[A-Z]+")) {
+            throw new IllegalArgumentException("La clave solo puede tener letras A-Z: \"" + clave + "\"");
+        }
         int j = 0; // Posición dentro de la clave
         // Recorremos el mensaje letra a letra
         for (int i = 0; i < t.length(); i++) {

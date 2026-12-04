@@ -46,6 +46,10 @@ public class NumeroALetras {
 
     // MÉTODO PRINCIPAL DE CONVERSIÓN
     static String aLetras(int n) {
+        if (n < 0 || n > 999999) {
+            // Fuera del rango, la tabla se saldría de sus límites (o devolvería "")
+            throw new IllegalArgumentException("Solo de 0 a 999 999: " + n);
+        }
         if (n < 1000) {
             return hasta999(n);
         }
