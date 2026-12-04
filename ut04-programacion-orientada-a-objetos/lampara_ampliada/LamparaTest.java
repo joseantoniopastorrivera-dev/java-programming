@@ -27,6 +27,11 @@ public class LamparaTest {
         System.out.println("Bajar 200: " + mesa);
         mesa.conmutar();                         // Estaba apagada: se enciende
         System.out.println("Conmutar:  " + mesa);
+        try {
+            mesa.bajar(-200);                    // Negativo: subiría a 300 si no se comprobara
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
 
         // Probamos todos los modos
         System.out.println("\n--- Modos (enum) ---");
