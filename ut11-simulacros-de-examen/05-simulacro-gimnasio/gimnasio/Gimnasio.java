@@ -32,9 +32,11 @@ public class Gimnasio {
         return s;
     }
 
-    // Añadimos una clase
-    public void anadirClase(Clase c) {
-        clases.put(c.getNombre(), c);
+    // Añadimos una clase. putIfAbsent devuelve la que ya había: así no borramos sus inscritos
+    public void anadirClase(Clase c) throws GimnasioException {
+        if (clases.putIfAbsent(c.getNombre(), c) != null) {
+            throw new GimnasioException("Ya existe la clase " + c.getNombre());
+        }
     }
 
     // Buscamos un socio por número

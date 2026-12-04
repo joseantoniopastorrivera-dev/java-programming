@@ -83,5 +83,12 @@ public class PruebaGimnasio {
         } catch (GimnasioException e) {
             System.out.println("\nError: " + e.getMessage());
         }
+
+        // Probamos el error de una clase repetida: no debe borrar los inscritos de la que ya existe
+        try {
+            g.anadirClase(new Clase("Yoga", DayOfWeek.FRIDAY, 10));
+        } catch (GimnasioException e) {
+            System.out.println("Error: " + e.getMessage() + " | Yoga sigue con " + g.getClase("Yoga").getInscritos());
+        }
     }
 }
