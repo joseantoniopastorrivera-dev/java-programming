@@ -37,12 +37,17 @@ public class CuadradoMagico {
     static boolean esMagico(int[][] m) {
         // Declaramos variables
         int n = m.length;
+        // Comprobamos antes de sumar que hay filas y que todas miden n: al sumar la columna i leemos m[j][i]
+        // de todas las filas, y una fila más corta daría ArrayIndexOutOfBoundsException
+        if (n == 0) return false;
+        for (int[] fila : m) {
+            if (fila.length != n) return false;
+        }
         int objetivo = n * (n * n + 1) / 2;
         boolean[] usados = new boolean[n * n + 1];
         int diag1 = 0, diag2 = 0;
         // Recorremos la matriz sumando filas, columnas y diagonales
         for (int i = 0; i < n; i++) {
-            if (m[i].length != n) return false; // Tiene que ser cuadrada
             int fila = 0, col = 0;
             for (int j = 0; j < n; j++) {
                 int v = m[i][j];
@@ -86,6 +91,8 @@ public class CuadradoMagico {
         System.out.println("Cuadrado de Durero (orden 4): " + esMagico(durero));
         int[][] falso = {{2, 7, 6}, {9, 5, 1}, {4, 3, 9}}; // Repite el 9
         System.out.println("Matriz con un número repetido: " + esMagico(falso));
+        System.out.println("Matriz con una fila vacía: " + esMagico(new int[][] {{1, 2}, {}})); // Una fila corta da false, no una excepción
+        System.out.println("Matriz sin filas: " + esMagico(new int[0][]));
 
         // Probamos el error con un n par
         try {
