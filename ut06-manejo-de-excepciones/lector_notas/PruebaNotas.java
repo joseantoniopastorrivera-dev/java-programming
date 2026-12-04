@@ -30,6 +30,8 @@ public class PruebaNotas {
                 "Sara;10",
                 "Luis;5",             // Repetido: se queda este 5
                 "Raúl;NaN",           // parseDouble lo acepta, pero no es una nota
+                "Hugo;8f",            // parseDouble lo lee como 8 (la f es de float)
+                "Lola;0x1p3",         // parseDouble lo lee como 8 (hexadecimal)
                 "Irene; 6 ");
 
         // Leemos el texto

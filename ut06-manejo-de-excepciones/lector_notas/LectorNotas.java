@@ -106,8 +106,12 @@ public final class LectorNotas {
         } catch (NumberFormatException e) {
             throw new NotaInvalidaException(numero, "\"" + texto + "\" no es un número", e); // Guardamos la causa
         }
-        // Double.isNaN: "NaN" es un texto que parseDouble acepta, pero no es una nota
-        if (Double.isNaN(nota) || nota < 0 || nota > 10) {
+        // parseDouble también acepta textos que no son notas: "NaN", "8f", "7d" o "0x1p3" (un 8 en hexadecimal).
+        // Por eso exigimos además solo cifras, con una coma o un punto opcional y decimales detrás
+        if (!texto.matches("\\d+([.,]\\d+)?")) {
+            throw new NotaInvalidaException(numero, "\"" + texto + "\" no tiene formato de nota");
+        }
+        if (nota < 0 || nota > 10) {
             throw new NotaInvalidaException(numero, "la nota " + texto + " está fuera de 0-10");
         }
         return nota;
