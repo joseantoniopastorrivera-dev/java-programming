@@ -12,6 +12,9 @@ public class NotificadorEmail implements Notificador {
     // MÉTODO ENVIAR
     @Override
     public boolean enviar(String destino, String mensaje) {
+        if (destino == null) {
+            return false; // Igual que NotificadorPush: sin destino no se envía
+        }
         int arroba = destino.indexOf('@');
         // Tiene que haber algo antes de la @ y un punto después de ella
         boolean valido = arroba > 0 && destino.indexOf('.', arroba) > arroba + 1;
