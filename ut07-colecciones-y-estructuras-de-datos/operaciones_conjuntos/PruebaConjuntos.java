@@ -21,13 +21,16 @@ public class PruebaConjuntos {
         // Asignaturas de dos alumnos. HashSet no tiene orden: los resultados salen ordenados porque los métodos devuelven TreeSet
         Set<String> ana = new HashSet<>(Arrays.asList("Programación", "Bases de datos", "Sistemas", "Inglés"));
         Set<String> luis = new HashSet<>(Arrays.asList("Programación", "Lenguajes de marcas", "Inglés", "Entornos"));
+        // Copias para comprobar al final que las operaciones no cambian los conjuntos de partida
+        Set<String> copiaAna = new HashSet<>(ana);
+        Set<String> copiaLuis = new HashSet<>(luis);
 
         // Probamos cada operación
         System.out.println("En común:        " + Conjuntos.interseccion(ana, luis));
         System.out.println("Solo Ana:        " + Conjuntos.diferencia(ana, luis));
         System.out.println("Solo uno de los dos: " + Conjuntos.diferenciaSimetrica(ana, luis));
         System.out.println("Entre los dos:   " + Conjuntos.union(ana, luis));
-        System.out.println("¿Los originales siguen igual? " + (ana.size() == 4 && luis.size() == 4));
+        System.out.println("¿Los originales siguen igual? " + (ana.equals(copiaAna) && luis.equals(copiaLuis)));
 
         // Vemos quién no ha entregado
         Set<String> clase = new HashSet<>(Arrays.asList("Ana", "Luis", "Marta", "Pedro", "Eva"));
