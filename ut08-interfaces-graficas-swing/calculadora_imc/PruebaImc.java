@@ -50,6 +50,6 @@ public class PruebaImc {
         }
 
         // Veredicto final
-        System.out.println(fallos == 0 ? "Todas las pruebas OK" : fallos + " pruebas fallidas");
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }
