@@ -8,11 +8,20 @@
 //Nombre de la clase
 public class CompresionRLE {
 
+    // Método que dice si un carácter es una cifra del 0 al 9. No usamos Character.isDigit porque también acepta
+    // cifras de otros alfabetos (como el ٣ árabe), y entonces c - '0' no daría su valor
+    static boolean esCifra(char c) {
+        return c >= '0' && c <= '9';
+    }
+
     // MÉTODO PARA COMPRIMIR
     static String comprimir(String s) {
-        // Comprobamos que el texto no lleva cifras
-        if (s.matches(".*\\d.*")) {
-            throw new IllegalArgumentException("El texto no puede llevar cifras");
+        // Comprobamos que el texto no lleva cifras. Miramos carácter a carácter: matches(".*\\d.*") no ve
+        // las cifras que hay después de un salto de línea, porque el punto no incluye el \n
+        for (char c : s.toCharArray()) {
+            if (esCifra(c)) {
+                throw new IllegalArgumentException("El texto no puede llevar cifras");
+            }
         }
         StringBuilder sb = new StringBuilder();
         int i = 0;
@@ -35,7 +44,7 @@ public class CompresionRLE {
         int numero = 0;
         // Recorremos el texto comprimido
         for (char c : s.toCharArray()) {
-            if (Character.isDigit(c)) {
+            if (esCifra(c)) {
                 numero = numero * 10 + (c - '0'); // Juntamos varias cifras seguidas: "12A" son 12 aes
             } else {
                 if (numero == 0) {
@@ -63,6 +72,7 @@ public class CompresionRLE {
             "AAAABBBCCD",
             "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWBWWWWWWWWWWWWWW", // Rachas largas: comprime mucho
             "abcdef",                                                              // Sin rachas: crece
+            "٣٣x",                                                       // Cifras árabes (٣): no son contadores
             "",
         };
         // Comprimimos cada uno y mostramos el ahorro
@@ -83,11 +93,15 @@ public class CompresionRLE {
                 System.out.println("\"" + m + "\": " + e.getMessage());
             }
         }
-        // Probamos el error al comprimir un texto con cifras
-        try {
-            comprimir("R2D2");
-        } catch (IllegalArgumentException e) {
-            System.out.println("\"R2D2\": " + e.getMessage());
+        // Probamos el error al comprimir un texto con cifras, también cuando van después de un salto de línea
+        for (String conCifras : new String[] {"R2D2", "Hola\nR2D2"}) {
+            String visible = conCifras.replace("\n", "\\n"); // Mostramos el salto de línea como \n
+            try {
+                comprimir(conCifras);
+                System.out.println("\"" + visible + "\": FALLO, no ha detectado las cifras");
+            } catch (IllegalArgumentException e) {
+                System.out.println("\"" + visible + "\": " + e.getMessage());
+            }
         }
     }
 }
