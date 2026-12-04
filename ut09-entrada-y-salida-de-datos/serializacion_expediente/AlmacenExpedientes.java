@@ -7,6 +7,7 @@
 package serializacion_expediente;
 
 //Importamos las clases que necesitamos
+import java.io.EOFException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -39,6 +40,8 @@ public final class AlmacenExpedientes {
             return (Expediente) leido;
         } catch (StreamCorruptedException e) { // La cabecera no es la de un fichero de objetos
             throw new IOException("El fichero no es un fichero de objetos de Java", e);
+        } catch (EOFException e) {             // El fichero está vacío o se cortó antes de acabar el objeto
+            throw new IOException("El fichero está vacío o incompleto", e);
         } catch (ClassNotFoundException e) {   // La clase guardada no existe en este programa
             throw new IOException("Clase desconocida en el fichero: " + e.getMessage(), e);
         }
