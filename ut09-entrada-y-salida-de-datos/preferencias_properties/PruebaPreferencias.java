@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
-import java.util.Collections;
+import java.util.Arrays;
 
 //Nombre de la clase
 public class PruebaPreferencias {
@@ -46,10 +46,10 @@ public class PruebaPreferencias {
 
         // Estropeamos el fichero a mano
         System.out.println("\n--- Fichero editado a mano con un error ---");
-        Files.write(fichero, Collections.singletonList("letra=grande"), StandardCharsets.UTF_8, StandardOpenOption.APPEND);
+        Files.write(fichero, Arrays.asList("letra=grande", "idioma=Español"), StandardCharsets.UTF_8, StandardOpenOption.APPEND);
         Preferencias p3 = new Preferencias();
         p3.cargar(fichero);
-        System.out.println("Valores: " + p3 + " (letra mal escrita: se usa 14)");
+        System.out.println("Valores: " + p3 + " (letra e idioma mal escritos: se usan 14 y es)");
 
         // Probamos la validación y restablecer
         System.out.println("\n--- Validación y restablecer ---");
