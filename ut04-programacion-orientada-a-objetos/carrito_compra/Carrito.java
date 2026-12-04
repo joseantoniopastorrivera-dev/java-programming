@@ -44,6 +44,11 @@ public class Carrito {
         if (l == null) {
             lineas.add(new LineaCarrito(p, unidades));
         } else {
+            // Mismo código pero distinto precio o IVA: si sumáramos las unidades, se cobrarían al precio del primero
+            Producto antes = l.getProducto();
+            if (antes.getPrecio().compareTo(p.getPrecio()) != 0 || antes.getIva() != p.getIva()) { // compareTo: 9.99 y 9.990 son iguales
+                throw new IllegalArgumentException("El código " + p.getCodigo() + " ya está en el carrito con otro precio o IVA");
+            }
             l.cambiarUnidades(unidades); // Mismo producto: sumamos unidades a su línea
         }
     }

@@ -33,8 +33,10 @@ public class Preferencias {
     private Properties props = new Properties(DEFECTO);
 
     // 2.Getters
+    // Si el idioma guardado no es un código de dos letras, devolvemos el de defecto (como hace setIdioma al validar)
     public String getIdioma() {
-        return props.getProperty("idioma");
+        String i = props.getProperty("idioma");
+        return i.matches("[a-z]{2}") ? i : DEFECTO.getProperty("idioma");
     }
 
     // Si el tema guardado no es válido, devolvemos el de defecto

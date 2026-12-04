@@ -32,9 +32,11 @@ public class Gimnasio {
         return s;
     }
 
-    // Añadimos una clase
-    public void anadirClase(Clase c) {
-        clases.put(c.getNombre(), c);
+    // Añadimos una clase. putIfAbsent devuelve la que ya había: así no borramos sus inscritos
+    public void anadirClase(Clase c) throws GimnasioException {
+        if (clases.putIfAbsent(c.getNombre(), c) != null) {
+            throw new GimnasioException("Ya existe la clase " + c.getNombre());
+        }
     }
 
     // Buscamos un socio por número
@@ -51,11 +53,11 @@ public class Gimnasio {
         return c;
     }
 
-    // Contamos las clases en las que el socio tiene plaza (las de la lista de espera no cuentan)
+    // Contamos las clases del socio, también las de la lista de espera: si no, al entrar desde la espera superaría su cuota
     private int clasesDe(Socio s) {
         int n = 0;
         for (Clase c : clases.values()) {
-            if (c.tieneInscrito(s)) n++;
+            if (c.estaApuntado(s)) n++;
         }
         return n;
     }

@@ -42,7 +42,6 @@ public class BuscadorTexto {
                     .sorted()                                               // Resultados en orden estable
                     .collect(Collectors.toList());
         }
-        String buscado = ignorarMayusculas ? texto.toLowerCase() : texto;
         List<Coincidencia> r = new ArrayList<>();
         // Leemos cada fichero línea a línea
         for (Path f : ficheros) {
@@ -51,12 +50,17 @@ public class BuscadorTexto {
                 int numero = 0;
                 while ((linea = in.readLine()) != null) {
                     numero++;
-                    String donde = ignorarMayusculas ? linea.toLowerCase() : linea;
-                    // indexOf(texto, desde) busca a partir de una posición; así encontramos varias en la misma línea
-                    int pos = donde.indexOf(buscado);
-                    while (pos >= 0) {
-                        r.add(new Coincidencia(carpeta.relativize(f), numero, pos + 1, linea)); // Columna desde 1
-                        pos = donde.indexOf(buscado, pos + buscado.length());
+                    // Probamos cada posición de la línea con regionMatches, que compara un trozo sin crear una copia
+                    // en minúsculas: toLowerCase puede cambiar la longitud (la İ turca pasa a ser dos caracteres)
+                    // y entonces la columna ya no sería la de la línea original
+                    int pos = 0;
+                    while (pos + texto.length() <= linea.length()) {
+                        if (linea.regionMatches(ignorarMayusculas, pos, texto, 0, texto.length())) {
+                            r.add(new Coincidencia(carpeta.relativize(f), numero, pos + 1, linea)); // Columna desde 1
+                            pos += texto.length(); // Seguimos después de la coincidencia para encontrar más en la misma línea
+                        } else {
+                            pos++;
+                        }
                     }
                 }
             } catch (MalformedInputException e) {

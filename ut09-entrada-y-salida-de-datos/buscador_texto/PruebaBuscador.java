@@ -54,6 +54,11 @@ public class PruebaBuscador {
         System.out.println("Distinguiendo mayúsculas: " + b.buscar(base, "MAP", false).size() + " coincidencias");
         System.out.println("Sin distinguir:           " + b.buscar(base, "MAP", true).size() + " coincidencias");
 
+        // La İ turca en minúsculas ocupa dos caracteres: la columna tiene que ser la de la línea original
+        escribir(base.resolve("turco/turco.txt"), "İİ clave");
+        int columna = b.buscar(base.resolve("turco"), "CLAVE", true).get(0).getColumna();
+        System.out.println("\"CLAVE\" sin distinguir en \"İİ clave\": columna " + columna + " (esperada 4)");
+
         // Probamos el error de buscar un texto vacío
         try {
             b.buscar(base, "", true);

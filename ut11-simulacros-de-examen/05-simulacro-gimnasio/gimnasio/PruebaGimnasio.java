@@ -60,6 +60,17 @@ public class PruebaGimnasio {
         Socio otro = g.desapuntar(pedro.getNumero(), "Spinning"); // Pedro estaba esperando: no libera plaza
         System.out.println("Pedro sale de la espera; entra: " + (otro == null ? "nadie" : otro));
 
+        // Probamos que la lista de espera cuenta para la cuota y que no entra quien debe recibos
+        System.out.println("\n--- Espera, cuota y recibos ---");
+        Socio sara = g.alta("Sara", 30, TipoCuota.BASICA);
+        apuntar(g, sara, "Spinning");  // Llena: a la espera
+        apuntar(g, sara, "Yoga");
+        apuntar(g, sara, "Pilates");   // La espera de Spinning también cuenta: ya tiene 2
+        sara.setAlCorriente(false);
+        Socio hueco = g.desapuntar(luis.getNumero(), "Spinning");
+        System.out.println("Luis se da de baja; entra: " + (hueco == null ? "nadie (Sara debe recibos)" : hueco));
+        System.out.println("Spinning: " + spinning.getInscritos() + " | espera: " + spinning.getEspera());
+
         // Mostramos las cuentas
         System.out.println("\n--- Cuentas ---");
         System.out.printf("Cuota de Ana: %.2f € | de Luis: %.2f €%n", ana.cuotaMensual(), luis.cuotaMensual());
@@ -71,6 +82,13 @@ public class PruebaGimnasio {
             g.alta("Hugo", 14, TipoCuota.BASICA);
         } catch (GimnasioException e) {
             System.out.println("\nError: " + e.getMessage());
+        }
+
+        // Probamos el error de una clase repetida: no debe borrar los inscritos de la que ya existe
+        try {
+            g.anadirClase(new Clase("Yoga", DayOfWeek.FRIDAY, 10));
+        } catch (GimnasioException e) {
+            System.out.println("Error: " + e.getMessage() + " | Yoga sigue con " + g.getClase("Yoga").getInscritos());
         }
     }
 }

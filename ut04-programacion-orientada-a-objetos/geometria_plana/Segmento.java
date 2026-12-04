@@ -68,9 +68,10 @@ public final class Segmento {
         return new Punto(a.getX() + t * rX, a.getY() + t * rY);
     }
 
-    // Comprobamos si se cortan reutilizando la intersección
+    // Comprobamos si se cortan reutilizando la intersección. Si están en la misma recta, interseccion da null
+    // aunque se toquen o se solapen: en ese caso se cortan si uno contiene algún extremo del otro
     public boolean seCortaCon(Segmento o) {
-        return interseccion(o) != null;
+        return interseccion(o) != null || contiene(o.a) || contiene(o.b) || o.contiene(a) || o.contiene(b);
     }
 
     // 4.toString

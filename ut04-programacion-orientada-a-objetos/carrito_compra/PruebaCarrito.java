@@ -65,5 +65,10 @@ public class PruebaCarrito {
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
+        try {
+            c.anadir(new Producto("R1", "Ratón caro", "50.00", Iva.GENERAL), 1); // Mismo código que el ratón, otro precio
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 }

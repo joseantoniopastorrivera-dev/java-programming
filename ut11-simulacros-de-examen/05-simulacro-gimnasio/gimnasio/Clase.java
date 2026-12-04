@@ -71,9 +71,17 @@ public class Clase {
         if (!inscritos.remove(s)) {
             throw new IllegalArgumentException(s + " no está en " + nombre);
         }
-        Socio entra = espera.pollFirst(); // null si la cola está vacía
+        // Buscamos al primero de la espera que esté al corriente de pago: los que deben recibos siguen esperando
+        Socio entra = null;
+        for (Socio e : espera) {
+            if (e.isAlCorriente()) {
+                entra = e;
+                break;
+            }
+        }
         if (entra != null) {
-            inscritos.add(entra); // El primero de la espera ocupa la plaza libre
+            espera.remove(entra);
+            inscritos.add(entra); // Ocupa la plaza libre
         }
         return entra;
     }
