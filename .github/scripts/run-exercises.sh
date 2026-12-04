@@ -12,30 +12,37 @@ SUCCESS_LINE="Todas las pruebas correctas"
 # keyboard fall back to a default). Programs with self-checks must print the
 # success line; the rest must exit with code 0.
 STANDALONE=(
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/CalendarioMensual.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/EuclidesMcdMcm.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroFeliz.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosArmstrong.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/SecuenciaLookAndSay.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/EliminarDuplicados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/FrecuenciaNotas.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizEspiral.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MezclarOrdenados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MoverCerosAlFinal.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ParejaSuma.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SegundoMayor.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SubarrayMaximaSuma.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/TrianguloPascal.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/ConversorBases.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/CribaEratostenes.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PaseoAleatorio.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PiMontecarlo.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RaizNewton.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/SenoTaylor.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Anagramas.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CifradoVigenere.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CodigoMorse.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/FormatoTitulo.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/InvertirPalabras.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Isograma.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/NumeroALetras.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/NumerosRomanos.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Pangrama.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ValidadorContrasena.java
+  ut02-ut03-fundamentos-y-estructuras-java/09-proyectos-y-minijuegos/JuegoDeLaVida.java
 )
 
 # Package folders: the folder name is the package name.
@@ -45,22 +52,33 @@ PACKAGES=(
   ut04-programacion-orientada-a-objetos/complejo
   ut04-programacion-orientada-a-objetos/fecha
   ut04-programacion-orientada-a-objetos/maquina_expendedora
+  ut04-programacion-orientada-a-objetos/polinomio
+  ut04-programacion-orientada-a-objetos/semaforo
   ut04-programacion-orientada-a-objetos/termostato
   ut04-programacion-orientada-a-objetos/vector2d
   ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/formas_pago
   ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/notificaciones
   ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/personajes_rpg
   ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/reproductor_multimedia
+  ut05-programacion-orientada-a-objetos-avanzada/proyecto-interfaces/zoo
   ut06-manejo-de-excepciones/almacen_stock
+  ut06-manejo-de-excepciones/cajero_automatico
   ut06-manejo-de-excepciones/conversor_seguro
   ut06-manejo-de-excepciones/inscripcion_carrera
   ut07-colecciones-y-estructuras-de-datos/anagramas_agrupados
+  ut07-colecciones-y-estructuras-de-datos/cache_lru
+  ut07-colecciones-y-estructuras-de-datos/grafo_rutas
   ut07-colecciones-y-estructuras-de-datos/historial_navegador
+  ut07-colecciones-y-estructuras-de-datos/operaciones_conjuntos
   ut07-colecciones-y-estructuras-de-datos/ranking_jugadores
+  ut08-interfaces-graficas-swing/calculadora_imc
+  ut09-entrada-y-salida-de-datos/analizador_log
+  ut09-entrada-y-salida-de-datos/copia_seguridad
   ut09-entrada-y-salida-de-datos/estadisticas_texto
   ut09-entrada-y-salida-de-datos/mezclar_ficheros
   ut09-entrada-y-salida-de-datos/notas_csv
   ut09-entrada-y-salida-de-datos/puntuaciones_binario
+  ut11-simulacros-de-examen/04-simulacro-liga-futbol/liga_futbol
 )
 
 out=$(mktemp -d)
