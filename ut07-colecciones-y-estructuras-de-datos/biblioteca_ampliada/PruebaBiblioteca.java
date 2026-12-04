@@ -67,6 +67,18 @@ public class PruebaBiblioteca {
             System.out.println("  " + l);
         }
 
+        // Un ISBN o un número de socio repetido no sustituye al que ya había
+        try {
+            b.anadirLibro(new Libro("Otro Quijote", "Cervantes", "111"));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        try {
+            b.anadirSocio(new Socio(1, "Otro"));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
         System.out.println("\n--- Socios ---");
         b.mostrarSocios();
 

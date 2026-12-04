@@ -23,11 +23,17 @@ public class Biblioteca {
     // 2.Métodos
     // Añadimos un libro
     public void anadirLibro(Libro l) {
+        if (libros.containsKey(l.getIsbn())) { // put() cambiaría un libro prestado por otro "disponible"
+            throw new IllegalArgumentException("Ya existe un libro con ISBN " + l.getIsbn());
+        }
         libros.put(l.getIsbn(), l);
     }
 
     // Añadimos un socio
     public void anadirSocio(Socio s) {
+        if (socios.containsKey(s.getNumero())) { // put() borraría los préstamos del socio anterior
+            throw new IllegalArgumentException("Ya existe el socio " + s.getNumero());
+        }
         socios.put(s.getNumero(), s); // Autoboxing: el int se convierte solo en Integer
     }
 
