@@ -16,7 +16,7 @@ public abstract class Vehiculo {
     private final String matricula;
     private final String marca;
     private final String modelo;
-    protected double km; // protected: CocheElectrico lo necesita al redefinir recorrer
+    private double km;
 
     // 2.Constructor
     public Vehiculo(String matricula, String marca, String modelo) {
