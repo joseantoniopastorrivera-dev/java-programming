@@ -48,8 +48,13 @@ public class PruebaCopia {
         escribir(origen.resolve("ut07/listas/enlazada.txt"), "Nodos y referencias");
 
         // Hacemos dos copias seguidas
-        System.out.println("1ª copia: " + CopiaSeguridad.copiar(origen, destino)); // Copia los 3
-        System.out.println("2ª copia sin cambios: " + CopiaSeguridad.copiar(origen, destino)); // Salta los 3
+        int fallos = 0;
+        CopiaSeguridad.Resumen r1 = CopiaSeguridad.copiar(origen, destino);
+        System.out.println("1ª copia: " + r1); // Copia los 3
+        if (r1.copiados != 3 || r1.saltados != 0) fallos++;
+        CopiaSeguridad.Resumen r2 = CopiaSeguridad.copiar(origen, destino);
+        System.out.println("2ª copia sin cambios: " + r2); // Salta los 3
+        if (r2.copiados != 0 || r2.saltados != 3) fallos++;
 
         // Cambiamos un fichero y añadimos otro
         Path mapas = origen.resolve("ut07/mapas.txt");
@@ -57,16 +62,20 @@ public class PruebaCopia {
         // Adelantamos la fecha a mano: en un sistema rápido la modificación podría caer en el mismo instante
         Files.setLastModifiedTime(mapas, FileTime.fromMillis(System.currentTimeMillis() + 5000));
         escribir(origen.resolve("ut08/swing.txt"), "JFrame y eventos");
-        System.out.println("3ª copia tras 1 cambio y 1 nuevo: " + CopiaSeguridad.copiar(origen, destino));
+        CopiaSeguridad.Resumen r3 = CopiaSeguridad.copiar(origen, destino);
+        System.out.println("3ª copia tras 1 cambio y 1 nuevo: " + r3);
+        if (r3.copiados != 2 || r3.saltados != 2) fallos++;
 
         // Comprobamos que se ha copiado bien
         String copiado = new String(Files.readAllBytes(destino.resolve("ut07/mapas.txt")), StandardCharsets.UTF_8).trim();
         System.out.println("Contenido copiado de mapas.txt: " + copiado);
         System.out.println("¿Existe la carpeta nueva ut08 en la copia? " + Files.isDirectory(destino.resolve("ut08")));
+        if (!copiado.equals("HashMap, TreeMap y LinkedHashMap") || !Files.isDirectory(destino.resolve("ut08"))) fallos++;
 
         // Probamos los errores
         try {
             CopiaSeguridad.copiar(origen, origen.resolve("dentro"));
+            fallos++; // Si llegamos aquí, ha copiado dentro del origen
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -82,12 +91,14 @@ public class PruebaCopia {
             try {
                 CopiaSeguridad.copiar(origen, enlace.resolve("copia"));
                 System.out.println("FALLO: ha copiado dentro del origen a través de un enlace");
+                fallos++;
             } catch (IllegalArgumentException e) {
                 System.out.println("Error con enlace: " + e.getMessage());
             }
         }
         try {
             CopiaSeguridad.copiar(origen.resolve("apuntes.txt"), destino);
+            fallos++; // Si llegamos aquí, ha aceptado un fichero como origen
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage().replace(base.toString(), "<temporal>"));
         }
@@ -95,5 +106,9 @@ public class PruebaCopia {
         // Borramos la carpeta temporal
         borrarTodo(base);
         System.out.println("¿Temporal borrado? " + !Files.exists(base));
+        if (Files.exists(base)) fallos++;
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }
