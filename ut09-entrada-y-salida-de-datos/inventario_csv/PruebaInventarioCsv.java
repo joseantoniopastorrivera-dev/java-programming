@@ -71,6 +71,12 @@ public class PruebaInventarioCsv {
             }
             System.out.println("Productos que conserva: " + cargado.getProductos().size());
 
+            // Un ; en el código rompería las columnas del CSV
+            try {
+                new Producto("P0;7", "Funda", 3.00, 10);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
         } catch (IOException e) {
             System.out.println("Error de E/S: " + e.getMessage());
         } finally {
