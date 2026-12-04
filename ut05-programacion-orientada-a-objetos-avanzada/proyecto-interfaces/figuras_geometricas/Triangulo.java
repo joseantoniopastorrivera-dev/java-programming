@@ -19,8 +19,9 @@ public class Triangulo extends Figura {
         this.a = positivo(a, "El lado a");
         this.b = positivo(b, "El lado b");
         this.c = positivo(c, "El lado c");
-        // Desigualdad triangular: cada lado tiene que ser menor que la suma de los otros dos
-        if (a >= b + c || b >= a + c || c >= a + b) {
+        // Desigualdad triangular: cada lado tiene que ser menor que la suma de los otros dos.
+        // Restamos 1e-9 de margen: 0.1 + 0.2 da 0.30000000000000004 y colaría un triángulo plano
+        if (a >= b + c - 1e-9 || b >= a + c - 1e-9 || c >= a + b - 1e-9) {
             throw new IllegalArgumentException("Con " + a + ", " + b + " y " + c + " no se puede formar un triángulo");
         }
     }

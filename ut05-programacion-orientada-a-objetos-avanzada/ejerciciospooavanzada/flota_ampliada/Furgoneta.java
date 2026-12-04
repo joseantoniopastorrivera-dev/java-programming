@@ -15,6 +15,9 @@ public final class Furgoneta extends Vehiculo {
     // 2.Constructor
     public Furgoneta(String matricula, String marca, String modelo, int cargaKg) {
         super(matricula, marca, modelo);
+        if (cargaKg < 0) {
+            throw new IllegalArgumentException("La carga no puede ser negativa");
+        }
         this.cargaKg = cargaKg;
     }
 

@@ -16,6 +16,9 @@ public final class CocheElectrico extends Coche implements Electrico {
     // 2.Constructor
     public CocheElectrico(String matricula, String marca, String modelo, int plazas, int autonomiaMaxima) {
         super(matricula, marca, modelo, plazas);
+        if (autonomiaMaxima <= 0) { // Con 0, recorrer dividiría entre 0 y la batería quedaría en NaN
+            throw new IllegalArgumentException("La autonomía tiene que ser mayor que 0 km");
+        }
         this.autonomiaMaxima = autonomiaMaxima;
     }
 

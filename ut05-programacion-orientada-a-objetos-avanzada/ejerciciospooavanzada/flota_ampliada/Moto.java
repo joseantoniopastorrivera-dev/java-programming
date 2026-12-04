@@ -15,6 +15,9 @@ public final class Moto extends Vehiculo { // final: no tiene sentido heredar de
     // 2.Constructor
     public Moto(String matricula, String marca, String modelo, int cilindrada) {
         super(matricula, marca, modelo);
+        if (cilindrada <= 0) {
+            throw new IllegalArgumentException("La cilindrada tiene que ser mayor que 0");
+        }
         this.cilindrada = cilindrada;
     }
 

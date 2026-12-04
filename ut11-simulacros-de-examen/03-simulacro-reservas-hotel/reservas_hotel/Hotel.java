@@ -87,6 +87,9 @@ public class Hotel {
     // Devolvemos las habitaciones libres con sitio suficiente
     public List<Habitacion> disponibles(LocalDate entrada, LocalDate salida, int personas) {
         List<Habitacion> lista = new ArrayList<>();
+        if (!salida.isAfter(entrada) || personas < 1) {
+            return lista; // Mismos datos que rechaza reservar: no hay ninguna habitación que ofrecer
+        }
         for (Habitacion h : habitaciones.values()) {
             if (h.getTipo().getCapacidad() >= personas && libre(h, entrada, salida)) {
                 lista.add(h);
