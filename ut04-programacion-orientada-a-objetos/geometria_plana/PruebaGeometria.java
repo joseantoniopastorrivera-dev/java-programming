@@ -50,6 +50,10 @@ public class PruebaGeometria {
         comprobar("diagonal corta a vertical", diagonal.interseccion(vertical), null); // Las rectas se cortan en (2,2), pero fuera del vertical
         comprobar("diagonal corta a lejos", diagonal.seCortaCon(lejos), false);
         comprobar("se tocan en un extremo", diagonal.interseccion(extremo), new Punto(4, 4));
+        comprobar("misma recta, se tocan en (4,4)", diagonal.seCortaCon(new Segmento(new Punto(4, 4), new Punto(6, 6))), true);
+        comprobar("misma recta, se solapan", diagonal.seCortaCon(new Segmento(new Punto(2, 2), new Punto(6, 6))), true);
+        comprobar("misma recta, separados", diagonal.seCortaCon(new Segmento(new Punto(5, 5), new Punto(6, 6))), false);
+        comprobar("seCortaCon con el paralelo", diagonal.seCortaCon(paralelo), false);
         comprobar("contiene (1,1)", diagonal.contiene(new Punto(1, 1)), true);
         comprobar("contiene (5,5) (fuera)", diagonal.contiene(new Punto(5, 5)), false);
 
