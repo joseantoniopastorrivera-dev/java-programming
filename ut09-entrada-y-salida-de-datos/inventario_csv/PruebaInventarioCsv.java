@@ -61,6 +61,16 @@ public class PruebaInventarioCsv {
             for (Producto p : cargado.bajoStock(5)) {
                 System.out.println("  " + p);
             }
+
+            // Si la carga falla, el inventario conserva lo que tenía
+            System.out.println("\n--- Carga de un fichero que no existe ---");
+            try {
+                cargado.cargar(csv.resolveSibling("no-existe.csv"));
+            } catch (IOException e) {
+                System.out.println("Error de E/S: " + e.getClass().getSimpleName());
+            }
+            System.out.println("Productos que conserva: " + cargado.getProductos().size());
+
         } catch (IOException e) {
             System.out.println("Error de E/S: " + e.getMessage());
         } finally {

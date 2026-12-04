@@ -54,22 +54,21 @@ public class Inventario {
     // MÉTODO PARA CARGAR
     // Devolvemos cuántas líneas descartamos
     public int cargar(Path fichero) throws IOException {
-        productos.clear(); // Sustituimos el contenido actual por el del fichero
+        // Leemos en un mapa aparte: si el fichero falla, el inventario actual no se pierde
+        Map<String, Producto> leidos = new TreeMap<>();
         int descartadas = 0;
         try (BufferedReader in = Files.newBufferedReader(fichero, StandardCharsets.UTF_8)) {
             String linea = in.readLine(); // Primera línea: la cabecera
-            if (linea == null) {
-                return 0; // Fichero vacío
-            }
             int numero = 1;
-            // Leemos el resto línea a línea
-            while ((linea = in.readLine()) != null) {
+            // Leemos el resto línea a línea (si el fichero está vacío, el bucle no entra)
+            while (linea != null && (linea = in.readLine()) != null) {
                 numero++;
                 if (linea.trim().isEmpty()) {
                     continue; // Saltamos las vacías
                 }
                 try {
-                    anadir(Producto.desdeCsv(linea));
+                    Producto p = Producto.desdeCsv(linea);
+                    leidos.put(p.getCodigo(), p);
                 } catch (LineaCsvException e) {
                     // Una línea mala no impide cargar las demás
                     System.out.println("  Línea " + numero + " descartada: " + e.getMessage());
@@ -77,6 +76,9 @@ public class Inventario {
                 }
             }
         }
+        // Solo llegamos aquí si se ha leído el fichero entero: ahora sí sustituimos el contenido
+        productos.clear();
+        productos.putAll(leidos);
         return descartadas;
     }
 
