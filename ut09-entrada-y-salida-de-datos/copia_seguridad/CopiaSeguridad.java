@@ -46,8 +46,9 @@ public final class CopiaSeguridad {
         if (!Files.isDirectory(origen)) {
             throw new IllegalArgumentException("El origen no es una carpeta: " + origen);
         }
-        Path o = origen.toAbsolutePath().normalize();       // normalize quita los "." y ".."
-        Path d = destino.toAbsolutePath().normalize();
+        // Rutas reales: así un enlace simbólico que apunte dentro del origen no se salta la comprobación
+        Path o = rutaReal(origen);
+        Path d = rutaReal(destino);
         if (d.startsWith(o)) {
             throw new IllegalArgumentException("El destino no puede estar dentro del origen");
         }
@@ -84,5 +85,19 @@ public final class CopiaSeguridad {
             }
         }
         return new Resumen(copiados, saltados, bytes);
+    }
+
+    // Método que devuelve la ruta real (sin enlaces simbólicos) aunque la carpeta aún no exista:
+    // resolvemos la parte que ya existe y le pegamos el resto
+    private static Path rutaReal(Path p) throws IOException {
+        Path absoluta = p.toAbsolutePath().normalize(); // normalize quita los "." y ".."
+        Path existente = absoluta;
+        while (existente != null && !Files.exists(existente)) {
+            existente = existente.getParent();
+        }
+        if (existente == null) {
+            return absoluta;
+        }
+        return existente.toRealPath().resolve(existente.relativize(absoluta));
     }
 }

@@ -70,6 +70,22 @@ public class PruebaCopia {
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
+        // Un enlace simbólico que apunta dentro del origen tampoco vale como destino
+        Path enlace = base.resolve("enlace");
+        try {
+            Files.createSymbolicLink(enlace, origen.resolve("ut07"));
+        } catch (IOException | UnsupportedOperationException e) {
+            enlace = null; // En Windows crear enlaces puede necesitar permisos: nos saltamos esta prueba
+            System.out.println("Prueba del enlace simbólico saltada: no se pudo crear el enlace");
+        }
+        if (enlace != null) {
+            try {
+                CopiaSeguridad.copiar(origen, enlace.resolve("copia"));
+                System.out.println("FALLO: ha copiado dentro del origen a través de un enlace");
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error con enlace: " + e.getMessage());
+            }
+        }
         try {
             CopiaSeguridad.copiar(origen.resolve("apuntes.txt"), destino);
         } catch (IllegalArgumentException e) {
