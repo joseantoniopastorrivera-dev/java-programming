@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD029 -->
 # 🛒 Aplicación Java: Gestión de Productos, Clientes y Pedidos
 
 Proyecto desarrollado en Java que permite gestionar productos, clientes y pedidos desde consola.  
@@ -29,24 +30,24 @@ Este proyecto implementa los siguientes requisitos funcionales y técnicos:
   <img src="img\image.png" alt="Tabla productos">
 </p>
 
-   - Clase *Cliente*:
-     - Información a almacenar: *cif*, *nombre*, *dirección*, *teléfono* y *persona de contacto* (su nombre, apellidos, email)
-     - Operaciones: método constructor, *getters/setters* para los atributos y método *toString*
-   - Clase *Pedido*:
-     - Información a almacenar: *código de pedido*, el *cliente*, la *fecha* y el *detalle del pedido asociado* (es decir, la lista de los productos comprados con sus unidades)
-     - El código de pedido es único y se generará internamente: *PED001, PED002, PED003*, etc. Cada vez que se inicie la aplicación los pedidos comenzarán en *PED001*
-     - Operaciones: constructor, *getters/setters*
-     - Operación *removeDetalle* que eliminará el producto que recibe como parámetro del detalle del pedido
-     - Operación *toString* que mostrará la información del pedido tal y como se muestra a continuación:
+- Clase *Cliente*:
+  - Información a almacenar: *cif*, *nombre*, *dirección*, *teléfono* y *persona de contacto* (su nombre, apellidos, email)
+  - Operaciones: método constructor, *getters/setters* para los atributos y método *toString*
+- Clase *Pedido*:
+  - Información a almacenar: *código de pedido*, el *cliente*, la *fecha* y el *detalle del pedido asociado* (es decir, la lista de los productos comprados con sus unidades)
+  - El código de pedido es único y se generará internamente: *PED001, PED002, PED003*, etc. Cada vez que se inicie la aplicación los pedidos comenzarán en *PED001*
+  - Operaciones: constructor, *getters/setters*
+  - Operación *removeDetalle* que eliminará el producto que recibe como parámetro del detalle del pedido
+  - Operación *toString* que mostrará la información del pedido tal y como se muestra a continuación:
 
 <p align="center">
   <img src="img\image-1.png" alt="Detalle del pedido">
 </p>
 
-   - Clase *DetallePedido*: representa cada una de las líneas que tiene el pedido
-     - Información a almacenar: el *producto* y sus *unidades*
-     - Métodos *getters/setters* y método *toString*
-   - Encapsulamiento y modularización del código.
+- Clase *DetallePedido*: representa cada una de las líneas que tiene el pedido
+  - Información a almacenar: el *producto* y sus *unidades*
+  - Métodos *getters/setters* y método *toString*
+- Encapsulamiento y modularización del código.
 
 ---
 
@@ -77,18 +78,17 @@ Este proyecto implementa los siguientes requisitos funcionales y técnicos:
      <img src="img\image-2.png" alt="Ejemplo crear pedido">
    </p>
 
-   - **Mostrar todos los pedidos (opción 4)** 
+   - **Mostrar todos los pedidos (opción 4)**
         - Se mostrarán todos los pedidos que hemos ido creando y almacenando en la correspondiente colección.
     <p align="center">
      <img src="img\image-3.png" alt="Ejemplo crear pedido">
    </p>
 
    - **Mostrar productos en formato tabulado con colores ANSI (opción 5)**  
-        - Se mostrará de forma tabulada los productos 
+        - Se mostrará de forma tabulada los productos
     <p align="center">
      <img src="img\image4.png" alt="Ejemplo crear pedido">
    </p>
-
 
    - **Exportar productos a un archivo `.txt` con separadores (opción 6)**  
         - Todos los productos que tengamos en la colección almacenada se guardará en un fichero "productos_exportados.txt" dentro del directorio "files" del proyecto
@@ -111,7 +111,7 @@ ON DUPLICATE KEY UPDATE
 
 4. **Validaciones de entrada del usuario**:
    - Se controlan rangos y tipos en la entrada numérica.
-   - Validación del *email*: Se utiliza una expresión regular para comprobar que el formato del correo electrónico sea válido. Se descartan entradas vacías o que no tengan estructura tipo *usuario@dominio.com*
+   - Validación del *email*: Se utiliza una expresión regular para comprobar que el formato del correo electrónico sea válido. Se descartan entradas vacías o que no tengan estructura tipo *<usuario@dominio.com>*
    - Validaciones del *teléfono*: El teléfono debe ser un número formado por 9 dígitos, comenzando por 6, 7 o 9 (válido en España). No se permiten letras ni separadores.
    - Validación del *CIF*: El patrón recomendado es `^[A-HJNPQRSUVW][0-9]{7}[0-9A-J]$`, el cual asegura que el CIF comience por una letra que identifica el tipo de entidad (como A para sociedades anónimas, B para sociedades limitadas, G para asociaciones, etc.), seguida de 7 dígitos numéricos y finalizando con un carácter de control que puede ser un número o una letra entre A y J.
 
@@ -144,28 +144,28 @@ ON DUPLICATE KEY UPDATE
 
 9. **Uso de colores ANSI en consola**:
 
-| Color       | Uso                             | Código ANSI      |
-|-------------|----------------------------------|------------------|
-| Azul        | Títulos, encabezados             | `\u001B[34m`     |
-| Verde       | Confirmaciones o mensajes OK     | `\u001B[32m`     |
-| Rojo        | Mensajes de error o advertencia  | `\u001B[31m`     |
-| Negrita     | Cabeceras resaltadas             | `\u001B[1m`      |
-| Reset       | Volver a color por defecto       | `\u001B[0m`      |
+| Color | Uso | Código ANSI |
+| --- | --- | --- |
+| Azul | Títulos, encabezados | `\u001B[34m` |
+| Verde | Confirmaciones o mensajes OK | `\u001B[32m` |
+| Rojo | Mensajes de error o advertencia | `\u001B[31m` |
+| Negrita | Cabeceras resaltadas | `\u001B[1m` |
+| Reset | Volver a color por defecto | `\u001B[0m` |
 
 ---
 
 10. **Documentación completa en Javadoc**:
-   - Como mínimo, se ha documentado toda la clase *Producto*.
+
+- Como mínimo, se ha documentado toda la clase *Producto*.
 
 ---
-
 
 ## 📁 Estructura del proyecto
 
 - Debes crear un proyecto Java (opción No Tools o Maven)
 - Se debe organizar en paquetes las clases. Por ejemplo:
 
-```
+```text
 ├── files/
 │   ├── script_bd.sql               # Fichero creación de la BD
 │   └── productos_exportados.txt    # Fichero de exportación
@@ -186,6 +186,7 @@ src/
 │   └── Utilidades.java             # Fichero para lectura por consola
 └── AppPedidos.java                 # Clase principal con el método main
 ```
+
 ---
 
 ## ⚙️ Requisitos técnicos
