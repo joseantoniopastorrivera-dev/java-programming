@@ -1,7 +1,9 @@
 # Programacion-Java (Programación, 1º DAM)
 
 ## Cómo trabajar conmigo
+
 Reglas comunes a todos mis repos (copia de mi `C:\dev\CLAUDE.md`, para que también las lean las sesiones en la nube). Soy estudiante de DAM en el IES Isidra de Guzmán.
+
 - En prácticas evaluables, resuélvelas completas (sin modo de pistas). Al terminar, crea junto a la entrega (en `docs/` si existe) un `guia-defensa-<practica>.md` para defenderla en clase, al estilo de la guía de DataStock. Las guías de defensa no se suben nunca a GitHub: cada repo tiene `guia-defensa-*.md` en su `.gitignore` (añádelo si falta).
 - Estructura de la guía de defensa: cómo usarla; cómo arrancar, ejecutar y ensayar sin estropear la entrega; qué pide el enunciado y dónde se cumple cada requisito; visión general (capas, flujo, decisiones de diseño a justificar); y por cada requisito: qué pide, dónde está, explicación línea a línea, cómo demostrarlo, errores típicos, preguntas de la profesora con su respuesta y 🔧 modificaciones en directo (el cambio que podrían pedir, con el código exacto y dónde va). Al final: casos prácticos «¿qué pasaría si…?», «corrige este error» (síntoma → causa → arreglo) y chuleta con plan de ensayo.
 - Si la tarea es grande, antes de tocar nada dime cómo lo harías (plan por pasos) y espera a que lo apruebe o lo corrija.
@@ -21,6 +23,7 @@ Reglas comunes a todos mis repos (copia de mi `C:\dev\CLAUDE.md`, para que tambi
 Ejercicios y proyectos de Java organizados por unidad. No es un único proyecto: cada carpeta se compila y ejecuta por separado.
 
 ## Estructura
+
 - `ut01-introduccion-a-la-programacion/` — pseudocódigo (PSeInt).
 - `ut02-ut03-fundamentos-y-estructuras-java/01..10-*` — sintaxis, tipos, Scanner, condicionales, bucles, arrays, Math, Strings, minijuegos, algoritmos de ordenación.
 - `ut04-programacion-orientada-a-objetos/` — clases básicas (lampara, intervalo, quiniela, empleados…) y el proyecto Maven `empleados/`.
@@ -32,10 +35,12 @@ Ejercicios y proyectos de Java organizados por unidad. No es un único proyecto:
 - `repaso-2026-2027/fase-1..5/` — repaso de cara a 2º.
 
 ## Compilar y ejecutar
+
 - Ejercicios sueltos: `javac Archivo.java && java Archivo` desde su carpeta.
 - Proyectos con `pom.xml` (Java 17; JDBC usa `mysql-connector-j`): desde el IDE, o `mvn compile exec:java -Dexec.mainClass=<paquete.ClasePrincipal>` (ningún pom configura `exec-maven-plugin`).
 
 ## Notas
+
 - Comentarios y cabeceras de todo `.java`: sigue `ESTILO-COMENTARIOS.md` (mi forma de comentar).
 - Paquetes de los proyectos Maven: `com.japr.*`, salvo `ut04-programacion-orientada-a-objetos/empleados/` (`com.example`).
 
