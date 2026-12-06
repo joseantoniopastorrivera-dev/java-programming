@@ -13,9 +13,14 @@ SUCCESS_LINE="Todas las pruebas correctas"
 # success line; the rest must exit with code 0.
 STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/CalendarioMensual.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/ConstanteKaprekar.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/EuclidesMcdMcm.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/FactorizacionPrimos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroFeliz.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosAmigos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosArmstrong.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/PrimosGemelos.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/RaizDigital.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/SecuenciaLookAndSay.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/BuscaminasNumeros.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/BusquedaBinaria.java
@@ -36,12 +41,16 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SegundoMayor.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SubarrayMaximaSuma.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/TrianguloPascal.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/AreaPoligono.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/ConversorBases.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/CribaEratostenes.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/IntegralTrapecios.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PaseoAleatorio.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PiMontecarlo.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RaizNewton.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RedondeoDecimales.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/SenoTaylor.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/SimulacionDados.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Acronimo.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/AjusteDeLinea.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Anagramas.java
