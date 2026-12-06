@@ -17,12 +17,22 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroFeliz.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosArmstrong.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/SecuenciaLookAndSay.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/BuscaminasNumeros.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/BusquedaBinaria.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ElementoMayoritario.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/EliminarDuplicados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/FrecuenciaNotas.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/InterseccionOrdenados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizEspiral.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizTraspuesta.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MezclarOrdenados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MoverCerosAlFinal.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ParejaSuma.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PicosDelArray.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ProductoMatrices.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PuntoDeSilla.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/RotarArray.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/RotarMatriz90.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SegundoMayor.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SubarrayMaximaSuma.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/TrianguloPascal.java
