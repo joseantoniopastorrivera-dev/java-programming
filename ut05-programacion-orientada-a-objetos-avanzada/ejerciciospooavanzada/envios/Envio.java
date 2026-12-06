@@ -18,7 +18,8 @@ public abstract class Envio implements Comparable<Envio> {
 
     // 2.Constructor (una clase abstracta no se instancia, pero su constructor lo llaman las hijas con super)
     public Envio(double peso, String destino) {
-        if (peso <= 0 || peso > PESO_MAXIMO) {
+        // Escrito en positivo y negado: así un peso NaN (que no es mayor ni menor que nada) también se rechaza
+        if (!(peso > 0 && peso <= PESO_MAXIMO)) {
             throw new IllegalArgumentException("Peso no válido: " + peso + " kg");
         }
         if (destino == null || destino.trim().isEmpty()) {
