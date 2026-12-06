@@ -46,6 +46,10 @@ public class Plaza {
         return matricula;
     }
 
+    public int getMinutoEntrada() {
+        return minutoEntrada;
+    }
+
     // 5.toString
     @Override
     public String toString() {

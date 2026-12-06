@@ -6,7 +6,8 @@ Libro de gastos que se guarda en un fichero CSV y se vuelve a leer sin pararse e
 
 1. `Categoria`: enum con `COMIDA`, `TRANSPORTE`, `OCIO` y `FACTURAS`, cada una con su nombre para mostrar.
 2. `Gasto` con fecha (`LocalDate`), categoría, importe y concepto:
-   - Rechaza importes no positivos y conceptos con `;` (`IllegalArgumentException`).
+   - Redondea el importe a céntimos y rechaza importes menores de 0,01 y conceptos con `;` o saltos de
+     línea (`IllegalArgumentException`).
    - `aCsv()` lo convierte en `2026-12-06;COMIDA;12.50;Menú del día`, siempre con punto decimal.
    - `desdeCsv(linea)` hace lo contrario y lanza `IllegalArgumentException` si algún campo está mal.
 3. `LibroGastos`:

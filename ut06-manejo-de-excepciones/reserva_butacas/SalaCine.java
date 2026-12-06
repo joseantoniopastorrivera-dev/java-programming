@@ -42,6 +42,12 @@ public class SalaCine {
         if (n <= 0) {
             throw new IllegalArgumentException("El grupo tiene que ser de al menos 1");
         }
+        // Comprobamos el principio y el final antes de sumar: desde + n podría desbordar el int
+        // y, al quedar negativo, los bucles no darían ni una vuelta y la reserva "saldría bien" sin reservar nada
+        comprobarPosicion(fila, desde);
+        if (n > ocupadas[fila].length - desde) {
+            throw new IndexOutOfBoundsException("El grupo se sale de la fila " + (fila + 1));
+        }
         // 1º comprobamos TODAS sin tocar nada; así, si una falla, la sala queda como estaba
         for (int a = desde; a < desde + n; a++) {
             comprobarPosicion(fila, a);

@@ -32,6 +32,15 @@ public class PruebaParking {
         if (Math.abs(a - 3.0) > EPS) fallos++;
         if (p.salir("5678DEF", 80) != -1) fallos++; // Ya ha salido
 
+        // Salida anterior a la entrada: se rechaza y el coche sigue dentro
+        try {
+            p.salir("9999XYZ", 5); // Entró en el minuto 20
+            fallos++;
+        } catch (IllegalArgumentException e) {
+            System.out.println("Rechazado: " + e.getMessage());
+        }
+        if (p.plazasLibres() != 1) fallos++;
+
         // Al quedar libre la plaza 2, el siguiente coche entra en ella
         if (p.entrar("0000AAA", 90) != 2) fallos++;
 

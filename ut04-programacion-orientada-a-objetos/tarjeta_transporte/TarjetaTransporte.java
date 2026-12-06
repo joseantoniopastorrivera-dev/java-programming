@@ -29,7 +29,8 @@ public class TarjetaTransporte {
 
     // 3.Métodos
     public void recargar(double importe) {
-        if (importe <= 0) {
+        // !(importe > 0) rechaza también NaN, que con "importe <= 0" se colaría y dejaría el saldo en NaN
+        if (!(importe > 0)) {
             throw new IllegalArgumentException("La recarga tiene que ser positiva");
         }
         saldo += importe;
@@ -43,7 +44,8 @@ public class TarjetaTransporte {
     // Intenta validar un viaje en el minuto indicado. Devuelve lo cobrado o -1 si no hay saldo
     public double validar(int minuto) {
         // Transbordo: si pagó hace menos de 60 minutos, el viaje es gratis
-        if (minutoUltimoPago >= 0 && minuto - minutoUltimoPago < MINUTOS_TRANSBORDO) {
+        // minuto >= minutoUltimoPago: un minuto anterior al último pago no es un transbordo
+        if (minutoUltimoPago >= 0 && minuto >= minutoUltimoPago && minuto - minutoUltimoPago < MINUTOS_TRANSBORDO) {
             viajes++;
             return 0;
         }

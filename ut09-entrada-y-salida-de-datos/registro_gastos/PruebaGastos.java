@@ -81,12 +81,24 @@ public class PruebaGastos {
             }
         }
 
-        // Concepto con el separador
+        // Gastos que no se podrían guardar y volver a leer igual
+        String[] conceptos = {"uno;dos", "uno\ndos", "Chicle"};
+        double[] importes = {3, 3, 0.004};
+        for (int i = 0; i < conceptos.length; i++) {
+            try {
+                new Gasto(LocalDate.of(2026, 12, 6), Categoria.OCIO, importes[i], conceptos[i]);
+                fallos++;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Rechazado: " + e.getMessage());
+            }
+        }
+
+        // La lista de gastos es de solo lectura
         try {
-            new Gasto(LocalDate.of(2026, 12, 6), Categoria.OCIO, 3, "uno;dos");
+            new LibroGastos().getGastos().add(null);
             fallos++;
-        } catch (IllegalArgumentException e) {
-            System.out.println("Rechazado: " + e.getMessage());
+        } catch (UnsupportedOperationException e) {
+            System.out.println("getGastos() es de solo lectura");
         }
 
         // Veredicto final

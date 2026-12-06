@@ -54,6 +54,17 @@ public class PruebaReservas {
         }
         if (sala.libres() != 13) fallos++;
 
+        // Grupo enorme: desde + n desbordaría el int
+        try {
+            sala.reservarGrupo(2, 1, Integer.MAX_VALUE);
+            fallos++;
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (ButacaOcupadaException e) {
+            fallos++;
+        }
+        if (sala.libres() != 13) fallos++;
+
         // Cancelar
         if (!sala.cancelar(0, 2)) fallos++;
         if (sala.cancelar(0, 2)) fallos++; // Ya estaba libre

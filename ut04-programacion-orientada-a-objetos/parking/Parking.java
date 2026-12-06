@@ -59,6 +59,10 @@ public class Parking {
         if (p == null) {
             return -1;
         }
+        // Salir antes de entrar daría minutos negativos y un cobro negativo que restaría de la caja
+        if (minuto < p.getMinutoEntrada()) {
+            throw new IllegalArgumentException("La salida (" + minuto + ") es anterior a la entrada (" + p.getMinutoEntrada() + ")");
+        }
         int minutos = p.liberar(minuto);
         double importe = Math.min(minutos * PRECIO_MINUTO, MAXIMO_DIARIO);
         caja += importe;

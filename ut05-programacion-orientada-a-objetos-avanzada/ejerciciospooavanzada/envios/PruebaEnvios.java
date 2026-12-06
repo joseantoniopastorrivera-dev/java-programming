@@ -59,6 +59,12 @@ public class PruebaEnvios {
             System.out.println("Rechazado: " + e.getMessage());
         }
         try {
+            new EnvioNormal(Double.NaN, "Madrid");
+            fallos++;
+        } catch (IllegalArgumentException e) {
+            System.out.println("Rechazado: " + e.getMessage());
+        }
+        try {
             new EnvioUrgente(5, " ", true);
             fallos++;
         } catch (IllegalArgumentException e) {

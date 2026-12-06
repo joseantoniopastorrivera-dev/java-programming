@@ -33,15 +33,24 @@ public class PruebaTarjeta {
         System.out.println(joven);
         if (Math.abs(joven.getSaldo() - 0.25) > EPS) fallos++;
 
-        // Números consecutivos
+        // Un minuto anterior al último pago no cuenta como transbordo
+        TarjetaTransporte atras = new TarjetaTransporte(false);
+        atras.recargar(3.0);
+        atras.validar(100);
+        if (Math.abs(atras.validar(0) - 1.5) > EPS) fallos++;
+
+        // Números consecutivos (atras se creó después, así que comparamos solo normal y joven)
         if (joven.getNumero() != normal.getNumero() + 1) fallos++;
 
-        // Recarga no válida
-        try {
-            joven.recargar(-5);
-            fallos++;
-        } catch (IllegalArgumentException e) {
-            System.out.println("Rechazado: " + e.getMessage());
+        // Recargas no válidas, NaN incluido
+        double[] malas = {-5, 0, Double.NaN};
+        for (double m : malas) {
+            try {
+                joven.recargar(m);
+                fallos++;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Rechazado " + m + ": " + e.getMessage());
+            }
         }
 
         // Veredicto final

@@ -9,6 +9,11 @@ public class CompararVersiones {
 
     // MÉTODO QUE COMPARA DOS VERSIONES
     static int comparar(String v1, String v2) {
+        // Solo números separados por puntos: "1..2", "" o "1.0-beta" no son versiones
+        // En Java la barra de la regex se escribe doble: "\\d" llega a la regex como \d
+        if (v1 == null || v2 == null || !v1.matches("\\d+(\\.\\d+)*") || !v2.matches("\\d+(\\.\\d+)*")) {
+            throw new IllegalArgumentException("Versión no válida: " + v1 + " / " + v2);
+        }
         // split("\\.") corta por el punto; hay que escaparlo porque "." en una regex es "cualquier carácter"
         String[] a = v1.split("\\.");
         String[] b = v2.split("\\.");
@@ -41,6 +46,17 @@ public class CompararVersiones {
             if (r != esperado[i]) fallos++;
             // Al darles la vuelta, el resultado tiene que cambiar de signo
             if (comparar(parejas[i][1], parejas[i][0]) != -r) fallos++;
+        }
+
+        // Versiones mal escritas: tienen que dar IllegalArgumentException, no NumberFormatException
+        String[] malas = {"1..2", "", "1.0-beta"};
+        for (String m : malas) {
+            try {
+                comparar(m, "1");
+                fallos++;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Rechazada: \"" + m + "\"");
+            }
         }
 
         // Veredicto final
