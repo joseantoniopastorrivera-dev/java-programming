@@ -24,15 +24,17 @@ public class Gasto {
     // 2.Constructor
     public Gasto(LocalDate fecha, Categoria categoria, double importe, String concepto) {
         // !(importe > 0) también rechaza NaN, que no es mayor ni menor que nada
-        if (fecha == null || categoria == null || !(importe > 0)) {
-            throw new IllegalArgumentException("Gasto incompleto o con importe no positivo");
+        // El CSV guarda céntimos: un importe por debajo de 0,01 se escribiría como 0.00 y no se podría volver a leer
+        if (fecha == null || categoria == null || !(importe >= 0.01)) {
+            throw new IllegalArgumentException("Gasto incompleto o con importe menor de 0,01");
         }
-        if (concepto == null || concepto.contains(SEPARADOR)) {
-            throw new IllegalArgumentException("El concepto no puede contener '" + SEPARADOR + "'");
+        // Un salto de línea partiría el gasto en dos líneas del CSV
+        if (concepto == null || concepto.contains(SEPARADOR) || concepto.contains("\n") || concepto.contains("\r")) {
+            throw new IllegalArgumentException("El concepto no puede contener '" + SEPARADOR + "' ni saltos de línea");
         }
         this.fecha = fecha;
         this.categoria = categoria;
-        this.importe = importe;
+        this.importe = Math.round(importe * 100) / 100.0; // Redondeamos a céntimos, igual que se guardará
         this.concepto = concepto;
     }
 
