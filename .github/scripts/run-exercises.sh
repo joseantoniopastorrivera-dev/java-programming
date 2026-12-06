@@ -81,8 +81,11 @@ PACKAGES=(
   ut04-programacion-orientada-a-objetos/complejo
   ut04-programacion-orientada-a-objetos/fecha
   ut04-programacion-orientada-a-objetos/maquina_expendedora
+  ut04-programacion-orientada-a-objetos/parking
   ut04-programacion-orientada-a-objetos/polinomio
   ut04-programacion-orientada-a-objetos/semaforo
+  ut04-programacion-orientada-a-objetos/tarjeta_transporte
+  ut04-programacion-orientada-a-objetos/temporizador
   ut04-programacion-orientada-a-objetos/termostato
   ut04-programacion-orientada-a-objetos/vector2d
   ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/formas_pago
