@@ -56,6 +56,14 @@ public class PruebaMatricula {
         System.out.println("Asignaturas tras la baja: " + m.getAsignaturas());
         if (m.getAsignaturas().contains("Entornos")) fallos++;
 
+        // Desde fuera no se puede tocar el mapa interno
+        try {
+            m.getAsignaturas().clear();
+            fallos++;
+        } catch (UnsupportedOperationException e) {
+            System.out.println("getAsignaturas() es de solo lectura");
+        }
+
         // DNI mal escrito
         try {
             new Alumno("1234A", "Pepe");

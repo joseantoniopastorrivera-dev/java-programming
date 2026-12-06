@@ -7,6 +7,7 @@
 package matricula_alumnos;
 
 //Importamos las clases que necesitamos
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
@@ -67,8 +68,9 @@ public class Matricula {
         return alumnos == null ? 0 : alumnos.size();
     }
 
+    // keySet() es una vista del mapa: si la devolviéramos tal cual, borrar en ella borraría asignaturas
     public Set<String> getAsignaturas() {
-        return asignaturas.keySet();
+        return Collections.unmodifiableSet(asignaturas.keySet());
     }
 
     // 3.toString: una línea por asignatura
