@@ -88,6 +88,7 @@ PACKAGES=(
   ut04-programacion-orientada-a-objetos/temporizador
   ut04-programacion-orientada-a-objetos/termostato
   ut04-programacion-orientada-a-objetos/vector2d
+  ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/envios
   ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/formas_pago
   ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/notificaciones
   ut05-programacion-orientada-a-objetos-avanzada/ejerciciospooavanzada/personajes_rpg
@@ -97,6 +98,7 @@ PACKAGES=(
   ut06-manejo-de-excepciones/cajero_automatico
   ut06-manejo-de-excepciones/conversor_seguro
   ut06-manejo-de-excepciones/inscripcion_carrera
+  ut06-manejo-de-excepciones/reserva_butacas
   ut07-colecciones-y-estructuras-de-datos/anagramas_agrupados
   ut07-colecciones-y-estructuras-de-datos/cache_lru
   ut07-colecciones-y-estructuras-de-datos/grafo_rutas
