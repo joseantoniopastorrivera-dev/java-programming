@@ -103,6 +103,7 @@ PACKAGES=(
   ut07-colecciones-y-estructuras-de-datos/cache_lru
   ut07-colecciones-y-estructuras-de-datos/grafo_rutas
   ut07-colecciones-y-estructuras-de-datos/historial_navegador
+  ut07-colecciones-y-estructuras-de-datos/matricula_alumnos
   ut07-colecciones-y-estructuras-de-datos/operaciones_conjuntos
   ut07-colecciones-y-estructuras-de-datos/ranking_jugadores
   ut08-interfaces-graficas-swing/calculadora_imc
@@ -112,6 +113,7 @@ PACKAGES=(
   ut09-entrada-y-salida-de-datos/mezclar_ficheros
   ut09-entrada-y-salida-de-datos/notas_csv
   ut09-entrada-y-salida-de-datos/puntuaciones_binario
+  ut09-entrada-y-salida-de-datos/registro_gastos
   ut11-simulacros-de-examen/04-simulacro-liga-futbol/liga_futbol
 )
 
