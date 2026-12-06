@@ -32,16 +32,26 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PiMontecarlo.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RaizNewton.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/SenoTaylor.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Acronimo.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/AjusteDeLinea.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Anagramas.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CamelCaseASnakeCase.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CifradoAtbash.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CifradoVigenere.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CodigoMorse.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CompararVersiones.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ContarSubcadena.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/DistanciaLevenshtein.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/FormatoTitulo.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/InvertirPalabras.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Isograma.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/NumeroALetras.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/NumerosRomanos.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Pangrama.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ParentesisBalanceados.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/SubcadenaComunMasLarga.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ValidadorContrasena.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ValidadorIsbn.java
   ut02-ut03-fundamentos-y-estructuras-java/09-proyectos-y-minijuegos/JuegoDeLaVida.java
 )
 
