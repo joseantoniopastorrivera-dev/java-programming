@@ -17,6 +17,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/EuclidesMcdMcm.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/FactorizacionPrimos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroFeliz.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroPerfecto.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosAmigos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosArmstrong.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/PrimosGemelos.java
