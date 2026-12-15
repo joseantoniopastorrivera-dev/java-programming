@@ -99,6 +99,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CodigoMorse.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CompararVersiones.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CompresionRle.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ContarMayusculasMinusculas.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ContarPalabras.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ContarSubcadena.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ContarVocales.java
