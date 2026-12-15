@@ -165,6 +165,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/QuitarVocales.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/RellenarCeros.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/SubcadenaComunMasLarga.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/SustituirCaracter.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ValidadorContrasena.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ValidadorIsbn.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ValidarEmail.java
