@@ -99,6 +99,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/CosenoTaylor.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/CribaEratostenes.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/CuotaPrestamo.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/DesbordamientoExacto.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/DistanciaPuntos.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/DivisionConNegativos.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/EcuacionSegundoGrado.java
