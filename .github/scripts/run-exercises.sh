@@ -12,6 +12,7 @@ SUCCESS_LINE="Todas las pruebas correctas"
 # keyboard fall back to a default). Programs with self-checks must print the
 # success line; the rest must exit with code 0.
 STANDALONE=(
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/BinarioADecimal.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/CalendarioMensual.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/ConstanteKaprekar.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/ContarCifras.java
