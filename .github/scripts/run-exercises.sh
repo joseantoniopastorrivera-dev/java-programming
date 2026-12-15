@@ -158,6 +158,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ParentesisBalanceados.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/PrimeraNoRepetida.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/QuitarEspaciosSobrantes.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/QuitarVocales.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/SubcadenaComunMasLarga.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ValidadorContrasena.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ValidadorIsbn.java
