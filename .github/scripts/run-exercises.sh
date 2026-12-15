@@ -102,6 +102,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/EcuacionSegundoGrado.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/FormulaBinet.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/GradosARadianes.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/Hipotenusa.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/IntegralTrapecios.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/InteresCompuesto.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/MediaGeometrica.java
