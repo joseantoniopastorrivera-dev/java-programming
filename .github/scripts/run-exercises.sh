@@ -92,6 +92,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaMatrices.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/TrianguloPascal.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/AnguloRectangulo.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/AreaHeron.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/AreaPoligono.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/ConversionTemperatura.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/ConversorBases.java
