@@ -81,6 +81,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PuntoDeSilla.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/RotarArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/RotarMatriz90.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SegmentoCreciente.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SegundoMayor.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SubarrayMaximaSuma.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaAcumulada.java
