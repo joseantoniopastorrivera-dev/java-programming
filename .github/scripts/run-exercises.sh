@@ -71,6 +71,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MoverCerosAlFinal.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ParejaSuma.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PicosDelArray.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PosicionMaximo.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ProductoEscalar.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ProductoMatrices.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PuntoDeSilla.java
