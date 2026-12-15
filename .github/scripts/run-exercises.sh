@@ -117,6 +117,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RaizNewton.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RedondeoDecimales.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RedondeoMultiplo.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RedondeosMath.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/SenoTaylor.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/SimulacionDados.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/VolumenEsfera.java
