@@ -42,6 +42,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/EliminarDuplicados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/EliminarElemento.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/FrecuenciaNotas.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/FusionarAlternando.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/InterseccionOrdenados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/InvertirArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizEspiral.java
