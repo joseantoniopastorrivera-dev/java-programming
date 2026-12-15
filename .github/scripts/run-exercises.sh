@@ -14,6 +14,7 @@ SUCCESS_LINE="Todas las pruebas correctas"
 STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/BinarioADecimal.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/CalendarioMensual.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/CifraMayor.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/ConstanteKaprekar.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/ContarCifras.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/CuadradoPerfecto.java
