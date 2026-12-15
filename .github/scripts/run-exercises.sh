@@ -81,6 +81,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/NumeroCombinatorio.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PaseoAleatorio.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PiMontecarlo.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RaizCubica.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RaizNewton.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RedondeoDecimales.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RedondeoMultiplo.java
