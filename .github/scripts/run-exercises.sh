@@ -97,6 +97,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CifradoVigenere.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CodigoMorse.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CompararVersiones.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ContarPalabras.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ContarSubcadena.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/ContarVocales.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/DistanciaLevenshtein.java
