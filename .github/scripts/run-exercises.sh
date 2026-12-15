@@ -47,6 +47,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/SumaDigitos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/SumaDivisores.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ArrayCapicua.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ArrayDiferencias.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ArrayOrdenado.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ArraysIguales.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/BuscaminasNumeros.java
