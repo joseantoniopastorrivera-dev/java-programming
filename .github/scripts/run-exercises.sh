@@ -21,6 +21,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/InvertirNumero.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroCapicua.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroFeliz.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroHarshad.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroPerfecto.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosAmigos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosArmstrong.java
