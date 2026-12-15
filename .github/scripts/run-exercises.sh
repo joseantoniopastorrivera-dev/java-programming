@@ -92,6 +92,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/AjusteDeLinea.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Anagramas.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CamelCaseASnakeCase.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CesarIdaYVuelta.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CifradoAtbash.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CifradoVigenere.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CodigoMorse.java
