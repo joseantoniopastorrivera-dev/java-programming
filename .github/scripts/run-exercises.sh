@@ -21,6 +21,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/FactorizacionPrimos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/InvertirNumero.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/MultiplosTresCinco.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroAbundante.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroAutomorfico.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroCapicua.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroFeliz.java
