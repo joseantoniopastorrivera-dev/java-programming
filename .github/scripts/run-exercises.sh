@@ -18,6 +18,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/EuclidesMcdMcm.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/FactorialIterativo.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/FactorizacionPrimos.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/InvertirNumero.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroCapicua.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroFeliz.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroPerfecto.java
