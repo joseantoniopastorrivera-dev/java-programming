@@ -17,6 +17,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/CifraMayor.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/ConstanteKaprekar.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/ContarCifras.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/ContarPrimos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/CuadradoPerfecto.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/DecimalABinario.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/EuclidesMcdMcm.java
