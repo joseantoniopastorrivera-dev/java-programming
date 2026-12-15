@@ -22,6 +22,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumeroPerfecto.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosAmigos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosArmstrong.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/NumerosTriangulares.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/PotenciaRapida.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/PrimosGemelos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/RaizDigital.java
