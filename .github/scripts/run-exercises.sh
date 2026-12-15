@@ -114,6 +114,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RedondeoMultiplo.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/SenoTaylor.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/SimulacionDados.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/VolumenEsfera.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Acronimo.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/AjusteDeLinea.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Anagramas.java
