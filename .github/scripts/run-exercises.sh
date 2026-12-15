@@ -80,6 +80,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SegundoMayor.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SubarrayMaximaSuma.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaAcumulada.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaColumnas.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaDiagonales.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaFilas.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaMatrices.java
