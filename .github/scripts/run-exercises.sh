@@ -23,6 +23,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/PrimosGemelos.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/RaizDigital.java
   ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/SecuenciaLookAndSay.java
+  ut02-ut03-fundamentos-y-estructuras-java/05-estructuras-de-repeticion/SumaDigitos.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/BuscaminasNumeros.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/BusquedaBinaria.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ElementoMayoritario.java
