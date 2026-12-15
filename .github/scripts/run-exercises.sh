@@ -44,6 +44,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/InvertirArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizEspiral.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizTraspuesta.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MaximoMinimo.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MezclarOrdenados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MoverCerosAlFinal.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ParejaSuma.java
