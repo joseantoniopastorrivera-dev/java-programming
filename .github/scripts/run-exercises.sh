@@ -74,6 +74,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/GradosARadianes.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/IntegralTrapecios.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/InteresCompuesto.java
+  ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/MediaGeometrica.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PaseoAleatorio.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/PiMontecarlo.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/RaizNewton.java
