@@ -102,6 +102,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/DistanciaLevenshtein.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/FormatoTitulo.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/FrasePalindroma.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/InvertirCadena.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/InvertirPalabras.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Isograma.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/NumeroALetras.java
