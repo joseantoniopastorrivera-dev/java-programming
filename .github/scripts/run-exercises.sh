@@ -105,6 +105,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/InvertirCadena.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/InvertirPalabras.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Isograma.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/MayusculasAlternas.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/NumeroALetras.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/NumerosRomanos.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Pangrama.java
