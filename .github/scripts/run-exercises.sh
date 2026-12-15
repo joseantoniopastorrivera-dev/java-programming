@@ -128,6 +128,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Acronimo.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/AjusteDeLinea.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/Anagramas.java
+  ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/BinarioValido.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CamelCaseASnakeCase.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CaracterMasRepetido.java
   ut02-ut03-fundamentos-y-estructuras-java/08-manipulacion-de-strings/CensurarPalabra.java
