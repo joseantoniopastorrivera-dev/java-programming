@@ -76,6 +76,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MezclarOrdenados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MoverCerosAlFinal.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/NumeroFaltante.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/NumeroRepetido.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ParejaSuma.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PicosDelArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PosicionMaximo.java
