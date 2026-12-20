@@ -87,6 +87,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ProductoEscalar.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ProductoMatrices.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PuntoDeSilla.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/RachaMasLarga.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/RotarArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/RotarMatriz90.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SegmentoCreciente.java
