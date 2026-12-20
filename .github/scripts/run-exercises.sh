@@ -65,6 +65,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/InsertarOrdenado.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/InterseccionOrdenados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/InvertirArray.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/LideresDelArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizEspiral.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizIdentidad.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizSimetrica.java
