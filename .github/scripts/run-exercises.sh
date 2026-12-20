@@ -57,14 +57,17 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ContarApariciones.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ContarMayoresMedia.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ContarParesImpares.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/DesviacionTipica.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ElementoMayoritario.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/EliminarDuplicados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/EliminarElemento.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/FrecuenciaNotas.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/FusionarAlternando.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/IndiceEquilibrio.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/InsertarOrdenado.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/InterseccionOrdenados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/InvertirArray.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/LideresDelArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizEspiral.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizIdentidad.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizSimetrica.java
@@ -72,24 +75,31 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MatrizTriangularSuperior.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MaximoMinimo.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MediaArray.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MedianaArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MezclarOrdenados.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ModaArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/MoverCerosAlFinal.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/NumeroFaltante.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/NumeroRepetido.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ParejaSuma.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PicosDelArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PosicionMaximo.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ProductoEscalar.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ProductoMatrices.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/PuntoDeSilla.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/RachaMasLarga.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/RotarArray.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/RotarMatriz90.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SegmentoCreciente.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SegundoMayor.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SepararParesImpares.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SubarrayMaximaSuma.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaAcumulada.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaColumnas.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaDiagonales.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaFilas.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaMatrices.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaMaximaVentana.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/TrianguloPascal.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/AleatorioEnRango.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/AnguloRectangulo.java
