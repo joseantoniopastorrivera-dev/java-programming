@@ -90,6 +90,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaDiagonales.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaFilas.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaMatrices.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/SumaMaximaVentana.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/TrianguloPascal.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/AleatorioEnRango.java
   ut02-ut03-fundamentos-y-estructuras-java/07-clase-math-y-aleatorios/AnguloRectangulo.java
