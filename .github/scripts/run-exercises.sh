@@ -57,6 +57,7 @@ STANDALONE=(
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ContarApariciones.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ContarMayoresMedia.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ContarParesImpares.java
+  ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/DesviacionTipica.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/ElementoMayoritario.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/EliminarDuplicados.java
   ut02-ut03-fundamentos-y-estructuras-java/06-arrays-unidimensionales/EliminarElemento.java
