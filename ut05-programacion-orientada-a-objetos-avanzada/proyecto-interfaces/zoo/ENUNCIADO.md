@@ -1,7 +1,7 @@
 # Zoo (UT05, herencia e interfaces múltiples)
 
-En Java una clase hereda de **una** sola clase, pero puede implementar **varias** interfaces.
-El zoo es el ejemplo clásico: todos son animales, pero unos vuelan, otros nadan y otros las dos cosas.
+En Java una clase hereda de una sola clase, pero puede implementar varias interfaces. En el zoo
+todos son animales, pero unos vuelan, otros nadan y otros hacen las dos cosas.
 
 ## Enunciado
 
