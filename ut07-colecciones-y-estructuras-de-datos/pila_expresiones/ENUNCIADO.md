@@ -1,8 +1,7 @@
 # Pilas: paréntesis y calculadora RPN (UT07)
 
-Una pila (LIFO: el último en entrar es el primero en salir) con `ArrayDeque`, que la
-documentación de Java recomienda frente a la clase antigua `Stack`. Son dos problemas clásicos
-de pilas.
+Dos problemas clásicos de pilas (LIFO: el último en entrar es el primero en salir), resueltos con
+`ArrayDeque`, que la documentación de Java recomienda frente a la clase antigua `Stack`.
 
 ## Enunciado
 

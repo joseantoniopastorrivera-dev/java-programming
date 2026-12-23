@@ -1,6 +1,6 @@
 # Simulacro 5: gestión de un gimnasio (UT11)
 
-Quinto simulacro integral: socios con distintas cuotas, clases con plazas limitadas y lista de
+Simulacro integral con socios de distintas cuotas, clases con plazas limitadas y lista de
 espera, y la facturación del mes.
 
 ## Enunciado

@@ -1,6 +1,6 @@
 # Simulacro 4: liga de fútbol (UT11)
 
-Cuarto simulacro integral: equipos, partidos y una clasificación que se ordena con varios
+Simulacro integral con equipos, partidos y una clasificación que se ordena con varios
 criterios de desempate.
 
 ## Enunciado
