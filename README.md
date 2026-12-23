@@ -69,7 +69,7 @@ cd java-programming
 
 </details>
 
-The comment style used in the code is described in [`ESTILO-COMENTARIOS.md`](ESTILO-COMENTARIOS.md).
+[`ESTILO-COMENTARIOS.md`](ESTILO-COMENTARIOS.md) describes the comment style used in the code.
 
 ---
 
