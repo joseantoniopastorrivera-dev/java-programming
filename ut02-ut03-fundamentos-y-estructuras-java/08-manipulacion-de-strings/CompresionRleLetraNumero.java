@@ -4,7 +4,7 @@
 //se escribe como el carácter y cuántas veces se repite. "aaabccdddd" pasa a "a3b1c2d4".
 
 //Nombre de la clase
-public class CompresionRle {
+public class CompresionRleLetraNumero {
 
     // Método que comprime el texto
     static String comprimir(String s) {
