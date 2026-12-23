@@ -1,6 +1,6 @@
 # Simulacro 3: reservas de hotel (UT11)
 
-Tercer simulacro integral, en la línea de los de alquiler de vehículos y gestión de pedidos:
+Simulacro integral, en la línea de los de alquiler de vehículos y gestión de pedidos:
 junta enumerados, herencia de excepciones, colecciones, fechas y lógica de negocio.
 
 ## Enunciado
