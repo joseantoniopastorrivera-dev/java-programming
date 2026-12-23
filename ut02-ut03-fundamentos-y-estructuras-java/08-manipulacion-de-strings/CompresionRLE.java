@@ -67,7 +67,7 @@ public class CompresionRLE {
     // Método main o puerta de entrada
     public static void main(String[] args) {
 
-        // Declaramos los textos de prueba
+        // Declaramos los textos de prueba y lo que esperamos al comprimirlos
         String[] textos = {
             "AAAABBBCCD",
             "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWBWWWWWWWWWWWWWW", // Rachas largas: comprime mucho
@@ -75,10 +75,15 @@ public class CompresionRLE {
             "٣٣x",                                                       // Cifras árabes (٣): no son contadores
             "",
         };
+        String[] esperado = {"4A3B2C1D", "12W1B12W3B24W1B14W", "1a1b1c1d1e1f", "2٣1x", ""};
+        int fallos = 0;
+
         // Comprimimos cada uno y mostramos el ahorro
-        for (String t : textos) {
+        for (int i = 0; i < textos.length; i++) {
+            String t = textos[i];
             String c = comprimir(t);
             boolean ok = descomprimir(c).equals(t);
+            if (!ok || !c.equals(esperado[i])) fallos++;
             double ahorro = t.isEmpty() ? 0 : 100.0 * (t.length() - c.length()) / t.length();
             System.out.printf("%-12s -> %-22s ida y vuelta: %-5b ahorro: %6.1f %%%n",
                     t.length() > 12 ? t.substring(0, 9) + "..." : t, c, ok, ahorro);
@@ -89,6 +94,8 @@ public class CompresionRLE {
         for (String m : malos) {
             try {
                 descomprimir(m);
+                System.out.println("\"" + m + "\": FALLO, no ha detectado el error");
+                fallos++;
             } catch (IllegalArgumentException e) {
                 System.out.println("\"" + m + "\": " + e.getMessage());
             }
@@ -99,9 +106,13 @@ public class CompresionRLE {
             try {
                 comprimir(conCifras);
                 System.out.println("\"" + visible + "\": FALLO, no ha detectado las cifras");
+                fallos++;
             } catch (IllegalArgumentException e) {
                 System.out.println("\"" + visible + "\": " + e.getMessage());
             }
         }
+
+        // Veredicto final
+        System.out.println(fallos == 0 ? "Todas las pruebas correctas" : "Fallos: " + fallos);
     }
 }
