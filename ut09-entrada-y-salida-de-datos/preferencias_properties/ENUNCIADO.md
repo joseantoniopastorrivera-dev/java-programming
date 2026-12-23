@@ -1,7 +1,7 @@
 # Preferencias de una aplicación (UT09, `Properties`)
 
-Java trae una clase para leer y guardar ficheros de configuración `clave=valor`: `Properties`.
-Aquí se usa para guardar las preferencias de un programa, con valores por defecto y validación.
+La clase `Properties` de Java lee y guarda ficheros de configuración `clave=valor`. Aquí se usa para
+guardar las preferencias de un programa, con valores por defecto y validación.
 
 ## Enunciado
 
