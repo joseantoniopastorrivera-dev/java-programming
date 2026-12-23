@@ -1,7 +1,7 @@
 # Contador de palabras (UT07, mapas)
 
 Ejercicio clásico de mapas: contar cuántas veces aparece cada palabra de un texto. Junta
-`String.split`, `HashMap`, `TreeMap` y ordenar las entradas de un mapa por su valor.
+`String.split`, `HashMap`, `TreeMap` y la ordenación de las entradas de un mapa por su valor.
 
 ## Enunciado
 

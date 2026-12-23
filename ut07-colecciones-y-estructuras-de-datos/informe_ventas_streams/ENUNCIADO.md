@@ -1,7 +1,7 @@
 # Informe de ventas con streams (UT07, introducción a la API Stream)
 
 Los mismos recorridos de colecciones que en el resto de la unidad, hechos con la API
-`Stream` de Java 8 (`filter`, `map`, `collect`…). Cada método se escribe **dos veces**, con
+`Stream` de Java 8 (`filter`, `map`, `collect`…). Cada método se escribe dos veces, con
 bucles y con streams, para comparar las dos formas.
 
 ## Enunciado
